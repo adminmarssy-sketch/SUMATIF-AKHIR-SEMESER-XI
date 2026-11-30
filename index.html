@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoExplore XI — Posisi Strategis & Wilayah Indonesia | SMA Negeri 9 Buru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            nusa: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .wacana-text {
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.85;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pulse-beacon {
+      animation: pulseBeacon 2.1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulseBeacon {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.22); opacity: 0.35; }
+    }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px -5px rgba(2, 132, 199, 0.42);
+    }
+    .nav-btn.active svg {
+      color: #ffffff;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    @media print {
+      aside, header, .no-print { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between no-print">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ocean-800 to-cyan-500 flex items-center justify-center text-white shadow">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <div class="font-extrabold text-sm text-slate-900 leading-tight">GeoExplore XI</div>
+        <div class="text-[11px] text-slate-500">Geografi XI/F • SMA Negeri 9 Buru</div>
+      </div>
+    </div>
+    <button onclick="toggleMobileSidebar()" class="p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menu Navigasi">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+
+  <!-- Mobile Overlay -->
+  <div id="mobileOverlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/45 z-40 hidden lg:hidden no-print"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-white border-r border-slate-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 no-print">
+    <div class="p-5 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-900 via-ocean-700 to-teal-500 flex items-center justify-center text-white shadow-md">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base text-slate-900 tracking-tight">GeoExplore XI</h1>
+          <p class="text-xs text-ocean-700 font-semibold">SMA Negeri 9 Buru • Fase F</p>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 bg-slate-50 rounded-xl p-3 border border-slate-100">
+        <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+          <span class="text-slate-600">Progres Belajar</span>
+          <span id="sidebarProgressText" class="text-ocean-700 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="sidebarProgressBar" class="h-full bg-gradient-to-r from-ocean-700 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3.5 space-y-1.5 overflow-y-auto custom-scroll">
+      <button onclick="navigate('dashboard')" data-nav="dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>Dashboard Belajar</span>
+      </button>
+
+      <button onclick="navigate('materi')" data-nav="materi" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Materi & Simulator</span>
+      </button>
+
+      <button onclick="navigate('aktivitas')" data-nav="aktivitas" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        <span>Aktivitas Interaktif</span>
+      </button>
+
+      <button onclick="navigate('games')" data-nav="games" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Permainan Edukatif</span>
+      </button>
+
+      <button onclick="navigate('asesmen')" data-nav="asesmen" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>Asesmen AKM & HOTS</span>
+      </button>
+
+      <button onclick="navigate('evaluasi')" data-nav="evaluasi" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">
+        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <span>Evaluasi & Refleksi</span>
+      </button>
+
+      <div class="pt-3 mt-3 border-t border-slate-100">
+        <button onclick="navigate('guru')" data-nav="guru" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 transition">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <span>Portal Guru</span>
+          </div>
+          <span id="teacherLockBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900">Terkunci</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100 text-[11px] text-slate-400">
+      <div class="font-semibold text-slate-600">Tahun Pelajaran 2026/2027</div>
+      <div>Posisi Strategis & Wilayah RI • Sem. Ganjil</div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full">
+
+    <!-- ==================== 1. DASHBOARD BELAJAR ==================== -->
+    <section id="view-dashboard" class="view-section fade-in space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ocean-900 via-ocean-800 to-teal-700 text-white p-6 sm:p-8 lg:p-10 shadow-xl">
+        <div class="absolute -right-14 -top-14 w-72 h-72 rounded-full bg-cyan-300/10 blur-3xl"></div>
+        <div class="absolute right-8 bottom-4 opacity-15 hidden md:block">
+          <svg width="215" height="215" viewBox="0 0 220 220" fill="none">
+            <circle cx="110" cy="110" r="95" stroke="white" stroke-width="2" stroke-dasharray="6 6"/>
+            <circle cx="110" cy="110" r="68" stroke="white" stroke-width="1.5"/>
+            <circle cx="110" cy="110" r="36" stroke="#38bdf8" stroke-width="2"/>
+            <line x1="15" y1="110" x2="205" y2="110" stroke="white" stroke-width="1.5"/>
+            <line x1="110" y1="15" x2="110" y2="205" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-2xl">
+          <div class="inline-flex flex-wrap items-center gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold uppercase tracking-wide">Geografi • Kelas XI / Fase F</span>
+            <span class="px-3 py-1 rounded-full bg-amber-400/25 border border-amber-300/35 text-amber-100 text-xs font-semibold">SMA Negeri 9 Buru, Maluku</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Posisi Strategis Indonesia,<br/>
+            <span class="text-cyan-200">Potensi SDA & Kedaulatan Maritim</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-sky-100 leading-relaxed">
+            Kuasai letak astronomis, geografis, dan geologis Indonesia hingga batas darat, luas wilayah, Deklarasi Djuanda, dan zona maritim UNCLOS 1982 melalui konteks nyata Namrole, Pulau Buru, Laut Banda, dan jalur perdagangan internasional.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button onclick="navigate('materi')" class="px-5 py-3 rounded-xl bg-white text-ocean-900 font-bold text-sm shadow-lg hover:bg-sky-50 transition flex items-center gap-2">
+              <span>Mulai Belajar Sekarang</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <button onclick="navigate('asesmen')" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition">
+              Simulasi Sumatif AKM (15 Soal)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Overview Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Modul Selesai</div>
+          <div id="statModules" class="text-2xl font-extrabold text-ocean-700 mt-1">0 / 3</div>
+          <div class="text-[11px] text-slate-400 mt-1">Astronomis, Geografis-Geologis, Maritim</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Aktivitas & Game</div>
+          <div id="statActivities" class="text-2xl font-extrabold text-amber-600 mt-1">0 / 5</div>
+          <div class="text-[11px] text-slate-400 mt-1">3 Aktivitas + 2 Game</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Nilai AKM (15 Soal)</div>
+          <div id="statAkmScore" class="text-2xl font-extrabold text-indigo-600 mt-1">—</div>
+          <div class="text-[11px] text-slate-400 mt-1">Skor Maksimal 100</div>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500">Nilai PG HOTS</div>
+          <div id="statHotsScore" class="text-2xl font-extrabold text-teal-600 mt-1">—</div>
+          <div class="text-[11px] text-slate-400 mt-1">Analisis & Berpikir Kritis</div>
+        </div>
+      </div>
+
+      <!-- Tujuan Pembelajaran -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Tujuan Pembelajaran (Kelas XI / Fase F)</h3>
+            <p class="text-xs text-slate-500">Seluruh kompetensi disusun berdasarkan kisi-kisi resmi Penilaian Sumatif Akhir Semester Ganjil.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-ocean-50 text-ocean-700 border border-ocean-200 text-xs font-bold">5 Tujuan Pembelajaran</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-sky-50/80 to-white border border-sky-100 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-ocean-700 text-white text-xs font-extrabold mb-2">TP 1.1</span>
+              <h4 class="font-bold text-slate-900 text-sm">Letak Astronomis, Iklim & Waktu</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Menjelaskan koordinat Indonesia (6° LU–11° LS; 95° BT–141° BT), belahan bumi, iklim tropis, serta perhitungan zona waktu WIB–WITA–WIT.</p>
+            </div>
+            <button onclick="openModule(1)" class="mt-3 text-xs font-bold text-ocean-700 hover:underline text-left">Pelajari Modul 1 →</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-amber-50/80 to-white border border-amber-100 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-extrabold mb-2">TP 1.2</span>
+              <h4 class="font-bold text-slate-900 text-sm">Letak Geografis & Posisi Silang</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Menjelaskan posisi silang di antara dua benua & dua samudra serta jalur pelayaran internasional strategis (seperti Selat Malaka).</p>
+            </div>
+            <button onclick="openModule(2)" class="mt-3 text-xs font-bold text-amber-700 hover:underline text-left">Pelajari Modul 2 →</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-rose-50/70 to-white border border-rose-100 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold mb-2">TP 1.3</span>
+              <h4 class="font-bold text-slate-900 text-sm">Letak Geologis & Dampaknya</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Menganalisis pertemuan 3 lempeng tektonik, jalur pegunungan muda, gempa tektonik di Pulau Buru, dan kesuburan tanah vulkanik Jawa.</p>
+            </div>
+            <button onclick="openModule(2)" class="mt-3 text-xs font-bold text-rose-700 hover:underline text-left">Pelajari Modul 2 →</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-teal-50/80 to-white border border-teal-100 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-600 text-white text-xs font-extrabold mb-2">TP 2.1</span>
+              <h4 class="font-bold text-slate-900 text-sm">Batas Wilayah Darat & Laut</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Mengidentifikasi negara tetangga batas darat Indonesia (Malaysia, Papua Nugini, dan Timor Leste) serta garis batas laut.</p>
+            </div>
+            <button onclick="openModule(3)" class="mt-3 text-xs font-bold text-teal-700 hover:underline text-left">Pelajari Modul 3 →</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-b from-indigo-50/80 to-white border border-indigo-100 flex flex-col justify-between sm:col-span-2">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold mb-2">TP 2.2</span>
+              <h4 class="font-bold text-slate-900 text-sm">Luas Wilayah, Deklarasi Djuanda & Zona Maritim UNCLOS 1982</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Menghitung persentase luas perairan Indonesia (~63%), konversi batas Laut Teritorial (12 mil laut = 22,224 km), menganalisis dampak Deklarasi Djuanda 1957, dan menilai kedaulatan hak berdaulat di ZEE (200 mil laut).</p>
+            </div>
+            <button onclick="openModule(3)" class="mt-3 text-xs font-bold text-indigo-700 hover:underline text-left">Pelajari Modul 3 & Radar Maritim →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MATERI & SIMULATOR INTERAKTIF ==================== -->
+    <section id="view-materi" class="view-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Materi Interaktif & Simulator Geografi</h2>
+          <p class="text-sm text-slate-500">Eksplorasi konsep secara visual, hitung langsung dengan simulator, dan pahami penerapannya di Indonesia & Maluku.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchModule(1)" id="modTab1" class="mod-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white shadow-sm">Modul 1: Astronomis</button>
+          <button onclick="switchModule(2)" id="modTab2" class="mod-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Modul 2: Geografis & Geologis</button>
+          <button onclick="switchModule(3)" id="modTab3" class="mod-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Modul 3: Batas & Maritim</button>
+          <button onclick="switchModule(4)" id="modTab4" class="mod-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Glosarium</button>
+        </div>
+      </div>
+
+      <!-- MODUL 1: LETAK ASTRONOMIS, IKLIM & ZONA WAKTU -->
+      <div id="module-1" class="module-pane space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-sky-50 text-ocean-700 text-xs font-bold">TP 1.1 • Koordinat, Iklim & Zona Waktu</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-2">Letak Astronomis Indonesia dan Pengaruhnya terhadap Iklim & Waktu</h3>
+            </div>
+            <button onclick="toggleModuleComplete(1)" id="btnComplete1" class="px-4 py-2 rounded-xl text-xs font-bold border border-ocean-600 text-ocean-700 hover:bg-ocean-50 transition">
+              ✓ Tandai Modul 1 Selesai
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Garis Lintang & Iklim -->
+            <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200 space-y-3">
+              <h4 class="font-extrabold text-ocean-900 text-sm">1. Pengaruh Garis Lintang (6° LU – 11° LS)</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Indonesia terletak di antara <strong>23,5° LU (Garis Balik Utara)</strong> dan <strong>23,5° LS (Garis Balik Selatan)</strong>, sehingga seluruh wilayah Indonesia beriklim <strong>tropis (tropika)</strong>.
+              </p>
+              <div class="bg-white p-3.5 rounded-xl border border-sky-200 text-xs text-slate-700 space-y-1.5">
+                <div>☀️ <strong>Dampak Iklim Tropis:</strong> Penyinaran matahari tinggi sepanjang tahun, curah hujan tinggi, dan hanya memiliki 2 musim (hujan & kemarau).</div>
+                <div>🌍 <strong>Perbandingan Lintang:</strong> Namrole (3° LS) hanya memiliki 2 musim, sedangkan Moskwa, Rusia (56° LU) mengalami 4 musim. Perbedaan musim ini ditentukan oleh <strong>letak lintang</strong>, bukan bujur!</div>
+              </div>
+              <div class="bg-ocean-900 text-white p-3.5 rounded-xl text-xs">
+                <strong>Membaca Belahan Bumi (Contoh Pulau Buru):</strong><br/>
+                Koordinat Pulau Buru adalah <strong>3° LS</strong> (di selatan Khatulistiwa → belahan bumi <strong>selatan</strong>) dan <strong>126° BT</strong> (di timur Meridian Greenwich 0° → belahan bumi <strong>timur</strong>).
+              </div>
+            </div>
+
+            <!-- Garis Bujur & Daerah Waktu -->
+            <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-4">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase">Simulator Live</span>
+                <h4 class="font-extrabold text-base mt-1">2. Simulator Zona Waktu & Selisih Bujur</h4>
+                <p class="text-xs text-slate-300 mt-1">
+                  Bentang bujur Indonesia <strong>95° BT – 141° BT</strong> (lebar 46°). Setiap <strong>15° = 1 jam</strong> dan <strong>1° = 4 menit</strong>.
+                </p>
+              </div>
+
+              <!-- Slider Jam WIT -->
+              <div class="p-4 rounded-2xl bg-white/10 border border-white/15 space-y-3">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="text-sky-200 font-semibold">Geser Jam Kelas Daring di Namrole (WIT — 135° BT):</span>
+                  <span id="simWitLabel" class="font-mono font-extrabold text-amber-300 text-sm">07:00 WIT</span>
+                </div>
+                <input type="range" min="0" max="23" value="7" oninput="updateTimeSim(this.value)" class="w-full accent-amber-400 cursor-pointer" />
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                    <div class="text-[10px] text-slate-400">WIB (105° BT)</div>
+                    <div class="text-[10px] text-sky-300">Medan / Jakarta</div>
+                    <div id="simWibOut" class="font-mono text-base font-extrabold text-white mt-0.5">05:00</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                    <div class="text-[10px] text-slate-400">WITA (120° BT)</div>
+                    <div class="text-[10px] text-teal-300">Makassar / Bali</div>
+                    <div id="simWitaOut" class="font-mono text-base font-extrabold text-white mt-0.5">06:00</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-amber-500/20 border border-amber-400/50">
+                    <div class="text-[10px] text-amber-200">WIT (135° BT)</div>
+                    <div class="text-[10px] text-amber-300">Namrole / Buru</div>
+                    <div id="simWitOut" class="font-mono text-base font-extrabold text-amber-300 mt-0.5">07:00</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kalkulator Selisih Bujur -->
+              <div class="p-3.5 rounded-2xl bg-sky-950/80 border border-sky-700/60 text-xs space-y-2">
+                <div class="font-bold text-sky-200">Hitung Selisih Waktu Lokal Antar-Bujur:</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input id="lonA" type="number" value="95" min="0" max="180" oninput="calcLonDiff()" class="w-20 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-sky-600 text-white font-mono text-center" />
+                  <span class="text-slate-400">°BT ↔</span>
+                  <input id="lonB" type="number" value="141" min="0" max="180" oninput="calcLonDiff()" class="w-20 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-sky-600 text-white font-mono text-center" />
+                  <span class="text-slate-400">°BT =</span>
+                  <span id="lonDiffOut" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold">46° → 184 mnt → 3 jam 4 menit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-1">Ringkasan Modul 1</div>
+            <p class="text-xs sm:text-sm text-slate-700">Letak <strong>lintang</strong> (6° LU–11° LS) menentukan iklim <strong>tropis</strong> dan jumlah musim (2 musim), sedangkan letak <strong>bujur</strong> (95° BT–141° BT) membagi Indonesia menjadi 3 zona waktu: <strong>WIB (105° BT)</strong>, <strong>WITA (120° BT)</strong>, dan <strong>WIT (135° BT)</strong> dengan selisih lokal ujung barat–timur 46° × 4 menit = <strong>3 jam 4 menit</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL 2: LETAK GEOGRAFIS & GEOLOGIS -->
+      <div id="module-2" class="module-pane hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold">TP 1.2 & TP 1.3 • Posisi Silang & Tiga Lempeng</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-2">Letak Geografis (Posisi Silang) dan Letak Geologis Indonesia</h3>
+            </div>
+            <button onclick="toggleModuleComplete(2)" id="btnComplete2" class="px-4 py-2 rounded-xl text-xs font-bold border border-ocean-600 text-ocean-700 hover:bg-ocean-50 transition">
+              ✓ Tandai Modul 2 Selesai
+            </button>
+          </div>
+
+          <!-- Posisi Silang -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+              <h4 class="font-extrabold text-amber-900 text-sm">1. Letak Geografis: Posisi Silang Dunia</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Indonesia diapit oleh dua benua (<strong>Benua Asia</strong> di barat laut dan <strong>Benua Australia</strong> di tenggara) serta dua samudra (<strong>Samudra Hindia</strong> dan <strong>Samudra Pasifik</strong>). Letak ini disebut <strong>posisi silang</strong>.
+              </p>
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="bg-white p-3 rounded-xl border border-amber-200">
+                  <div class="font-bold text-amber-800">🚢 Jalur Perdagangan</div>
+                  <p class="text-slate-600 mt-1">Kapal tanker dari Samudra Hindia ke Laut Cina Selatan mengambil rute terpendek melewati <strong>Selat Malaka</strong> (antara Pulau Sumatra dan Semenanjung Malaya).</p>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-amber-200">
+                  <div class="font-bold text-amber-800">🌏 Dampak Sosial-Ekonomi</div>
+                  <p class="text-slate-600 mt-1">Memicu pelabuhan transit ramai, ekspor komoditas maritim, serta akulturasi budaya dari berbagai bangsa.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Tectonic Plate Diagram -->
+            <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-rose-300 text-sm">2. Interaksi 3 Lempeng Tektonik (Klik Lempeng!)</h4>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 font-bold">Sirkum Pasifik & Mediterania</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="showPlate('eurasia')" id="pl-eurasia" class="p-2.5 rounded-xl bg-white/15 border border-sky-400 text-xs font-bold hover:bg-sky-600/40 transition">Lempeng Eurasia</button>
+                <button onclick="showPlate('indo')" id="pl-indo" class="p-2.5 rounded-xl bg-rose-600/40 border border-rose-400 text-xs font-bold hover:bg-rose-600/60 transition">Lempeng Indo-Australia</button>
+                <button onclick="showPlate('pasifik')" id="pl-pasifik" class="p-2.5 rounded-xl bg-white/15 border border-amber-400 text-xs font-bold hover:bg-amber-600/40 transition">Lempeng Pasifik</button>
+              </div>
+              <div id="plateDetailBox" class="p-3.5 rounded-xl bg-white/10 border border-white/15 text-xs leading-relaxed">
+                <div class="font-bold text-rose-300">Lempeng Indo-Australia (Bergerak ke Utara)</div>
+                <p class="mt-1 text-slate-200">Menunjam (subduksi) di bawah Lempeng Eurasia di sisi selatan Pulau Sumatra, Jawa, dan Nusa Tenggara. Menghasilkan deretan gunung api aktif (Sirkum Mediterania) serta gempa tektonik kuat.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analisis Perbandingan: Pulau Buru vs Pulau Jawa -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+              <div class="text-xs font-extrabold text-rose-800 uppercase">Studi Kasus 1: Pulau Buru & Namrole (Maluku)</div>
+              <h5 class="font-bold text-slate-900 text-sm mt-1">Mengapa Namrole Sering Gempa Meski Tanpa Gunung Api?</h5>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                Pulau Buru <strong>bukan pulau vulkanik</strong> (tidak punya gunung api aktif). Namun Maluku berada sangat dekat dengan zona tumbukan tiga lempeng di sekitar <strong>Laut Banda</strong>. Karena itu, getaran gempa yang sering dirasakan warga Namrole adalah <strong>gempa tektonik</strong> (akibat pergeseran lempeng/sesar), bukan gempa vulkanik.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <div class="text-xs font-extrabold text-emerald-800 uppercase">Studi Kasus 2: Lereng Gunung Api di Pulau Jawa</div>
+              <h5 class="font-bold text-slate-900 text-sm mt-1">Mengapa Penduduk Tetap Bertani di Lereng Rawan Letusan?</h5>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                Meskipun rawan erupsi, material letusan gunung api (abu vulkanik dan mineral) mengalami pelapukan yang menjadikan <strong>tanah vulkanik sangat subur</strong>. Kesuburan tanah inilah alasan geologis utama mengapa pertanian dan permukiman padat berkembang di lereng gunung api.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-1">Ringkasan Modul 2</div>
+            <p class="text-xs sm:text-sm text-slate-700">Letak geografis menciptakan <strong>posisi silang</strong> dengan jalur vital seperti <strong>Selat Malaka</strong>. Letak geologis pada pertemuan <strong>Lempeng Eurasia, Indo-Australia, dan Pasifik</strong> serta Sirkum Pasifik–Mediterania menimbulkan risiko <strong>gempa tektonik</strong> (seperti di Pulau Buru) sekaligus berkah <strong>tanah subur</strong> vulkanik.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODUL 3: BATAS, LUAS WILAYAH & ZONA MARITIM -->
+      <div id="module-3" class="module-pane hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">TP 2.1 & TP 2.2 • Kedaulatan Darat & Laut</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-2">Batas Wilayah, Luas Indonesia, Deklarasi Djuanda & UNCLOS 1982</h3>
+            </div>
+            <button onclick="toggleModuleComplete(3)" id="btnComplete3" class="px-4 py-2 rounded-xl text-xs font-bold border border-ocean-600 text-ocean-700 hover:bg-ocean-50 transition">
+              ✓ Tandai Modul 3 Selesai
+            </button>
+          </div>
+
+          <!-- Batas Darat & Data Luas -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-teal-50/70 border border-teal-200 space-y-2.5">
+              <h4 class="font-extrabold text-teal-900 text-sm">1. Tiga Negara Batas Darat Langsung RI</h4>
+              <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li>🇲🇾 <strong>Malaysia</strong> — berbatasan darat di Pulau Kalimantan.</li>
+                <li>🇵🇬 <strong>Papua Nugini</strong> — berbatasan darat di Pulau Papua.</li>
+                <li>🇹🇱 <strong>Timor Leste</strong> — berbatasan darat di Pulau Timor.</li>
+              </ul>
+              <div class="pt-2 border-t border-teal-200 text-xs text-slate-700">
+                <strong>Proporsi Luas Negara Kepulauan (>17.000 Pulau):</strong><br/>
+                • Daratan: <strong>1.919.440 km²</strong> (~37%)<br/>
+                • Perairan: <strong>3.273.810 km²</strong> (~<strong>63%</strong>)<br/>
+                • Total Wilayah: <strong>5.193.250 km²</strong>
+              </div>
+            </div>
+
+            <!-- Deklarasi Djuanda Visual Toggle -->
+            <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-extrabold text-indigo-900 text-sm">2. Dampak Deklarasi Djuanda (13 Des 1957)</h4>
+                <div class="flex rounded-lg overflow-hidden border border-indigo-300 text-[11px] font-bold">
+                  <button onclick="toggleDjuanda('before')" id="djBeforeBtn" class="px-2.5 py-1 bg-white text-indigo-700">Sebelum 1957</button>
+                  <button onclick="toggleDjuanda('after')" id="djAfterBtn" class="px-2.5 py-1 bg-indigo-600 text-white">Sesudah 1957</button>
+                </div>
+              </div>
+              <div id="djuandaBox" class="p-3.5 rounded-xl bg-white border border-indigo-200 text-xs text-slate-700 leading-relaxed">
+                <strong>Sesudah Deklarasi Djuanda (1957):</strong> Indonesia menarik <strong>garis pangkal lurus</strong> menghubungkan titik-titik terluar pulau-pulau. Laut di antara pulau menjadi perairan kedaulatan RI, sehingga luas wilayah perairan Indonesia <strong>bertambah (meluas)</strong> secara drastis dan menyatukan Nusantara!
+              </div>
+            </div>
+          </div>
+
+          <!-- Radar Simulator UNCLOS 1982 -->
+          <div class="p-5 rounded-2xl bg-slate-900 text-white space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase">Radar Simulasi UNCLOS 1982 (UU No. 17/1985)</span>
+                <h4 class="text-base sm:text-lg font-extrabold mt-1">Detektor Zona Maritim & Kapal Asing di Laut Banda</h4>
+              </div>
+              <span class="text-xs font-mono text-amber-300 bg-white/10 px-3 py-1 rounded-xl">1 mil laut = 1,852 km</span>
+            </div>
+
+            <div class="space-y-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-sky-200">Geser Jarak Kapal Ikan Asing dari Garis Pangkal Pulau Buru:</span>
+                <span id="radarDistLabel" class="font-mono font-extrabold text-amber-300">150 mil laut (277,8 km)</span>
+              </div>
+              <input id="radarSlider" type="range" min="1" max="240" value="150" oninput="updateMaritimeRadar(this.value)" class="w-full accent-cyan-400 cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                <span>0 mil (Garis Pangkal)</span>
+                <span class="text-emerald-300">12 mil (22,224 km) Teritorial</span>
+                <span class="text-amber-300">200 mil (370,4 km) ZEE</span>
+                <span>240 mil (Laut Lepas)</span>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <div class="text-[10px] text-slate-400 uppercase font-bold">Zona Maritim Terdeteksi</div>
+                <div id="radarZoneName" class="text-sm font-extrabold text-amber-300 mt-1">ZEE (Zona Ekonomi Eksklusif)</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <div class="text-[10px] text-slate-400 uppercase font-bold">Status Penangkapan Ikan Asing Tanpa Izin</div>
+                <div id="radarStatus" class="text-sm font-extrabold text-rose-400 mt-1">PELANGGARAN HAK BERDAULAT</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+                <div class="text-[10px] text-slate-400 uppercase font-bold">Konversi Jarak</div>
+                <div id="radarKm" class="text-sm font-extrabold text-cyan-300 mt-1">150 × 1,852 = 277,80 km</div>
+              </div>
+            </div>
+
+            <div id="radarExplanation" class="p-3.5 rounded-xl bg-rose-500/20 border border-rose-400/35 text-xs text-rose-100 leading-relaxed">
+              Pada jarak 150 mil laut (antara 12–200 mil laut), kapal berada di <strong>ZEE Indonesia</strong>. Berdasarkan UNCLOS 1982, Indonesia memiliki hak berdaulat atas sumber daya ikan di ZEE sehingga penangkapan ikan asing tanpa izin merupakan <strong>pelanggaran</strong>!
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-1">Ringkasan Modul 3</div>
+            <p class="text-xs sm:text-sm text-slate-700">Indonesia berbatasan darat dengan Malaysia, Papua Nugini, dan <strong>Timor Leste</strong>; luas perairannya sekitar <strong>63%</strong> dari total wilayah. Pasca-<strong>Deklarasi Djuanda 1957</strong> luas perairan <strong>bertambah</strong>. Sesuai UNCLOS 1982: <strong>Laut Teritorial = 12 mil laut (22,224 km)</strong> dan <strong>ZEE = 200 mil laut</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GLOSARIUM -->
+      <div id="module-4" class="module-pane hidden">
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900">Glosarium Geografi Kelas XI</h3>
+              <p class="text-xs text-slate-500">Cari definisi cepat istilah astronomis, geologis, dan hukum laut internasional.</p>
+            </div>
+            <input type="text" oninput="renderGlossary(this.value)" placeholder="Cari istilah (mis. ZEE, Djuanda, subduksi)..." class="px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-500 w-full sm:w-72" />
+          </div>
+          <div id="glossaryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. AKTIVITAS INTERAKTIF ==================== -->
+    <section id="view-aktivitas" class="view-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-slate-900">Aktivitas Belajar Aktif</h2>
+        <p class="text-sm text-slate-500">Asah pemahaman spasial dan kemampuan berhitung geografis melalui 3 aktivitas interaktif.</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchActivity(1)" id="actTab1" class="act-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white">1. Peta Strategis Nusantara</button>
+        <button onclick="switchActivity(2)" id="actTab2" class="act-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">2. Lab Numerasi Geografi</button>
+        <button onclick="switchActivity(3)" id="actTab3" class="act-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">3. Matching Konsep Strategis</button>
+      </div>
+
+      <!-- AKTIVITAS 1: Peta Strategis Nusantara & Maluku -->
+      <div id="activity-1" class="act-pane bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col lg:flex-row gap-6">
+          <div class="lg:w-3/5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-extrabold text-slate-900">Peta Interaktif Posisi Strategis & Batas Indonesia</h3>
+              <span id="mapProgressBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-ocean-50 text-ocean-700">0 / 5 Lokasi</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Klik 5 titik lokasi strategis pada peta Nusantara di bawah ini untuk menjawab tantangan!</p>
+
+            <div class="rounded-2xl overflow-hidden border border-sky-200 bg-gradient-to-br from-ocean-900 via-ocean-800 to-cyan-800 relative">
+              <svg viewBox="0 0 600 320" class="w-full h-auto select-none">
+                <!-- Grid Lintang Bujur -->
+                <g stroke="rgba(255,255,255,0.12)" stroke-width="1">
+                  <line x1="0" y1="145" x2="600" y2="145" stroke="#fde047" stroke-dasharray="5 4" stroke-opacity="0.5"/>
+                  <line x1="150" y1="0" x2="150" y2="320"/>
+                  <line x1="300" y1="0" x2="300" y2="320"/>
+                  <line x1="450" y1="0" x2="450" y2="320"/>
+                </g>
+                <text x="12" y="139" fill="#fef08a" font-size="9" font-weight="bold">0° Khatulistiwa</text>
+                <text x="65" y="20" fill="#bae6fd" font-size="9">WIB (105° BT)</text>
+                <text x="245" y="20" fill="#bae6fd" font-size="9">WITA (120° BT)</text>
+                <text x="440" y="20" fill="#bae6fd" font-size="9">WIT (135° BT)</text>
+
+                <!-- Stylized Islands of Indonesia -->
+                <!-- Sumatra -->
+                <path d="M55,95 L125,165 L108,185 L40,112 Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+                <!-- Semenanjung Malaya -->
+                <path d="M98,65 L138,112 L120,122 L85,78 Z" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+                <!-- Jawa -->
+                <path d="M135,195 L235,205 L232,222 L132,212 Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+                <!-- Kalimantan -->
+                <path d="M185,105 L268,95 L278,162 L195,168 Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+                <!-- Sulawesi -->
+                <path d="M312,115 L360,115 L345,145 L368,168 L335,180 L318,150 Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+                <!-- Nusa Tenggara & Timor -->
+                <path d="M250,214 L320,220 L375,232 L365,244 L248,225 Z" fill="#15803d" stroke="#86efac" stroke-width="1.2"/>
+                <!-- Pulau Buru & Maluku -->
+                <ellipse cx="422" cy="172" rx="18" ry="11" fill="#16a34a" stroke="#fde047" stroke-width="1.8"/>
+                <ellipse cx="458" cy="166" rx="14" ry="8" fill="#15803d" stroke="#86efac" stroke-width="1.2"/>
+                <!-- Papua -->
+                <path d="M475,140 L578,152 L578,225 L515,212 L485,185 Z" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+                <!-- Subduction trench arc -->
+                <path d="M35,145 Q130,248 290,255" fill="none" stroke="#fb7185" stroke-width="2.5" stroke-dasharray="6 4"/>
+                <text x="145" y="268" fill="#fda4af" font-size="9" font-weight="bold">Zona Subduksi Indo-Australia</text>
+
+                <!-- 5 Interactive Pins -->
+                <g class="cursor-pointer" onclick="openMapPin(0)">
+                  <circle cx="98" cy="112" r="15" fill="#fbbf24" opacity="0.35" class="pulse-beacon"/>
+                  <circle id="pin-0" cx="98" cy="112" r="9" fill="#f59e0b" stroke="white" stroke-width="2"/>
+                  <text x="98" y="115.5" text-anchor="middle" fill="white" font-size="9" font-weight="bold">1</text>
+                </g>
+                <g class="cursor-pointer" onclick="openMapPin(1)">
+                  <circle cx="185" cy="216" r="15" fill="#fb7185" opacity="0.35" class="pulse-beacon"/>
+                  <circle id="pin-1" cx="185" cy="216" r="9" fill="#f59e0b" stroke="white" stroke-width="2"/>
+                  <text x="185" y="219.5" text-anchor="middle" fill="white" font-size="9" font-weight="bold">2</text>
+                </g>
+                <g class="cursor-pointer" onclick="openMapPin(2)">
+                  <circle cx="422" cy="172" r="15" fill="#fde047" opacity="0.35" class="pulse-beacon"/>
+                  <circle id="pin-2" cx="422" cy="172" r="9" fill="#f59e0b" stroke="white" stroke-width="2"/>
+                  <text x="422" y="175.5" text-anchor="middle" fill="white" font-size="9" font-weight="bold">3</text>
+                </g>
+                <g class="cursor-pointer" onclick="openMapPin(3)">
+                  <circle cx="362" cy="236" r="15" fill="#34d399" opacity="0.35" class="pulse-beacon"/>
+                  <circle id="pin-3" cx="362" cy="236" r="9" fill="#f59e0b" stroke="white" stroke-width="2"/>
+                  <text x="362" y="239.5" text-anchor="middle" fill="white" font-size="9" font-weight="bold">4</text>
+                </g>
+                <g class="cursor-pointer" onclick="openMapPin(4)">
+                  <circle cx="448" cy="212" r="15" fill="#38bdf8" opacity="0.35" class="pulse-beacon"/>
+                  <circle id="pin-4" cx="448" cy="212" r="9" fill="#f59e0b" stroke="white" stroke-width="2"/>
+                  <text x="448" y="215.5" text-anchor="middle" fill="white" font-size="9" font-weight="bold">5</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:w-2/5 bg-slate-50 rounded-2xl p-5 border border-slate-200 flex flex-col justify-between">
+            <div id="mapPinPanel">
+              <div class="text-center py-10 space-y-2">
+                <div class="text-4xl">🧭</div>
+                <div class="font-bold text-slate-800">Pilih Pin Lokasi (1–5)</div>
+                <p class="text-xs text-slate-500">Klik pin oranye pada peta Nusantara untuk membuka misi analisis wilayah.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKTIVITAS 2: Lab Numerasi Geografi (Fill in the Blanks) -->
+      <div id="activity-2" class="act-pane hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900">Laboratorium Numerasi Geografi (Latihan Hitung AKM)</h3>
+            <p class="text-xs text-slate-500">Latih ketelitian berhitung zona waktu, jarak laut teritorial, dan persentase luas perairan Indonesia.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="checkNumeracyLab()" class="px-4 py-2 rounded-xl bg-ocean-700 text-white text-xs font-bold hover:bg-ocean-800">Periksa Hitungan</button>
+            <button onclick="resetNumeracyLab()" class="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50">Ulangi</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4" id="numeracyLabGrid">
+          <div id="num-card-1" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold text-ocean-700">Latihan 1 • Konversi Zona Waktu</div>
+            <p class="text-xs sm:text-sm text-slate-700">Rapat daring dimulai pukul <strong>10.00 WIT</strong> di Namrole (135° BT). Pukul berapa peserta di Surabaya (WIB — 105° BT) bergabung?</p>
+            <div class="flex items-center gap-2">
+              <input id="num-in-1" type="text" placeholder="Contoh: 08.00" class="w-36 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono" />
+              <span class="text-xs font-bold text-slate-600">WIB</span>
+            </div>
+            <div id="num-fb-1" class="text-xs hidden"></div>
+          </div>
+
+          <div id="num-card-2" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold text-ocean-700">Latihan 2 • Selisih Waktu Lokal</div>
+            <p class="text-xs sm:text-sm text-slate-700">Kota A berada di 100° BT dan Kota B di 130° BT. Jika 1° = 4 menit, berapa jam selisih waktu lokal keduanya?</p>
+            <div class="flex items-center gap-2">
+              <input id="num-in-2" type="text" placeholder="Angka saja" class="w-36 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono" />
+              <span class="text-xs font-bold text-slate-600">jam</span>
+            </div>
+            <div id="num-fb-2" class="text-xs hidden"></div>
+          </div>
+
+          <div id="num-card-3" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold text-ocean-700">Latihan 3 • Konversi Mil Laut ke Kilometer</div>
+            <p class="text-xs sm:text-sm text-slate-700">Diketahui 1 mil laut = 1,852 km. Berapa kilometer lebar maksimal <strong>Zona Ekonomi Eksklusif (200 mil laut)</strong>?</p>
+            <div class="flex items-center gap-2">
+              <input id="num-in-3" type="text" placeholder="Contoh: 370,4" class="w-36 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono" />
+              <span class="text-xs font-bold text-slate-600">km</span>
+            </div>
+            <div id="num-fb-3" class="text-xs hidden"></div>
+          </div>
+
+          <div id="num-card-4" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="text-xs font-extrabold text-ocean-700">Latihan 4 • Proporsi Luas Daratan RI</div>
+            <p class="text-xs sm:text-sm text-slate-700">Jika luas perairan Indonesia sekitar <strong>63%</strong> dari total luas wilayahnya, maka persentase luas daratan Indonesia adalah sekitar...</p>
+            <div class="flex items-center gap-2">
+              <input id="num-in-4" type="text" placeholder="Angka saja" class="w-36 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono" />
+              <span class="text-xs font-bold text-slate-600">%</span>
+            </div>
+            <div id="num-fb-4" class="text-xs hidden"></div>
+          </div>
+        </div>
+
+        <div id="numeracySummary" class="hidden p-4 rounded-2xl text-sm font-bold"></div>
+      </div>
+
+      <!-- AKTIVITAS 3: Matching Konsep Strategis -->
+      <div id="activity-3" class="act-pane hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900">Matching Game: Pasangkan Konsep & Makna Strategisnya</h3>
+            <p class="text-xs text-slate-500">Klik satu kartu di kolom kiri, lalu klik pasangannya yang sesuai di kolom kanan.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="matchCounter" class="text-xs font-bold px-3 py-1.5 rounded-full bg-ocean-50 text-ocean-700">Cocok: 0 / 6</span>
+            <button onclick="initMatching()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">Acak Ulang</button>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div id="matchLeft" class="space-y-2.5"></div>
+          <div id="matchRight" class="space-y-2.5"></div>
+        </div>
+        <div id="matchFeedback" class="text-xs font-bold text-center min-h-[20px]"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PERMAINAN EDUKATIF ==================== -->
+    <section id="view-games" class="view-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Permainan Edukatif Geografi XI</h2>
+          <p class="text-sm text-slate-500">Uji ketangkasan analisis astronomis, geologis, dan maritim melalui 2 game bertahap.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="switchGame(1)" id="gameTab1" class="game-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white">Game 1: Navigator Nusantara</button>
+          <button onclick="switchGame(2)" id="gameTab2" class="game-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">Game 2: Komandan Patroli Maritim</button>
+        </div>
+      </div>
+
+      <!-- GAME 1: Navigator Nusantara -->
+      <div id="game-1" class="game-pane bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div id="g1Start" class="text-center max-w-xl mx-auto py-6 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-ocean-700 to-cyan-500 text-white flex items-center justify-center text-3xl shadow-lg">⛵</div>
+          <h3 class="text-2xl font-extrabold text-slate-900">Navigator Nusantara (3 Level Bertahap)</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Taklukkan <strong>9 tantangan berjenjang</strong> dari Level 1 (Astronomis & Waktu), Level 2 (Posisi Silang & Lempeng), hingga Level 3 (Batas Wilayah & Hukum Laut). Kamu memiliki <strong>3 nyawa (❤️)</strong> dan bonus poin beruntun!
+          </p>
+          <div class="grid grid-cols-3 gap-2 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <div><div class="font-bold text-ocean-700">Level 1</div><div class="text-slate-500">Koordinat & Waktu</div></div>
+            <div><div class="font-bold text-amber-600">Level 2</div><div class="text-slate-500">Geografis & Geologis</div></div>
+            <div><div class="font-bold text-indigo-600">Level 3</div><div class="text-slate-500">UNCLOS & ZEE</div></div>
+          </div>
+          <button onclick="startGame1()" class="px-6 py-3 rounded-xl bg-ocean-700 text-white font-bold text-sm hover:bg-ocean-800 shadow-md transition">Mulai Pelayaran 🚀</button>
+        </div>
+
+        <div id="g1Play" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-3">
+              <span id="g1LevelBadge" class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-extrabold">Level 1</span>
+              <span id="g1Progress" class="text-xs font-bold text-slate-500">Soal 1 / 9</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div id="g1Lives" class="text-sm tracking-widest">❤️❤️❤️</div>
+              <div class="px-3 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">Skor: <span id="g1Score">0</span></div>
+            </div>
+          </div>
+          <div id="g1QuestionText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></div>
+          <div id="g1Options" class="grid sm:grid-cols-2 gap-3"></div>
+          <div id="g1Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm"></div>
+          <div class="flex justify-end">
+            <button id="g1NextBtn" onclick="nextGame1()" class="hidden px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">Lanjut →</button>
+          </div>
+        </div>
+
+        <div id="g1End" class="hidden text-center max-w-lg mx-auto py-6 space-y-4">
+          <div id="g1Medal" class="text-5xl">🏆</div>
+          <h3 id="g1EndTitle" class="text-2xl font-extrabold text-slate-900">Pelayaran Selesai!</h3>
+          <p id="g1EndSummary" class="text-sm text-slate-600"></p>
+          <div class="inline-block px-6 py-3 rounded-2xl bg-ocean-50 border border-ocean-200">
+            <div class="text-xs text-ocean-700 font-semibold">Total Skor Akhir</div>
+            <div id="g1FinalScore" class="text-3xl font-extrabold text-ocean-900">0</div>
+          </div>
+          <div>
+            <button onclick="startGame1()" class="px-5 py-2.5 rounded-xl bg-ocean-700 text-white text-xs font-bold hover:bg-ocean-800">Main Lagi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 2: Komandan Patroli Maritim & Mitigasi -->
+      <div id="game-2" class="game-pane hidden bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div id="g2Start" class="text-center max-w-xl mx-auto py-6 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-teal-600 to-ocean-800 text-white flex items-center justify-center text-3xl shadow-lg">🛡️</div>
+          <h3 class="text-2xl font-extrabold text-slate-900">Komandan Patroli Maritim & Mitigasi Maluku</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Ambil <strong>5 keputusan strategis</strong> di Laut Banda, Namrole, Selat Malaka, dan wilayah perbatasan Indonesia berdasarkan hukum laut UNCLOS 1982, zona waktu, serta analisis geologi!
+          </p>
+          <button onclick="startGame2()" class="px-6 py-3 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800 shadow-md transition">Mulai Tugas Patroli 🌊</button>
+        </div>
+
+        <div id="g2Play" class="hidden space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <span id="g2MissionBadge" class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-extrabold">Misi 1 / 5</span>
+            <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-800 text-xs font-extrabold">Skor Komandan: <span id="g2Score">0</span> / 100</span>
+          </div>
+          <div id="g2Scenario" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-800 leading-relaxed"></div>
+          <div id="g2Choices" class="space-y-2.5"></div>
+          <div id="g2Feedback" class="hidden p-4 rounded-2xl text-xs sm:text-sm"></div>
+          <div class="flex justify-end">
+            <button id="g2NextBtn" onclick="nextGame2()" class="hidden px-5 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800">Misi Berikutnya →</button>
+          </div>
+        </div>
+
+        <div id="g2End" class="hidden text-center max-w-lg mx-auto py-6 space-y-4">
+          <div class="text-5xl">🎖️</div>
+          <h3 id="g2Rank" class="text-2xl font-extrabold text-slate-900">Patroli Tuntas!</h3>
+          <p id="g2Summary" class="text-sm text-slate-600"></p>
+          <div class="inline-block px-6 py-3 rounded-2xl bg-teal-50 border border-teal-200">
+            <div class="text-xs text-teal-700 font-semibold">Skor Komandan</div>
+            <div id="g2FinalScore" class="text-3xl font-extrabold text-teal-900">0 / 100</div>
+          </div>
+          <div>
+            <button onclick="startGame2()" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800">Ulangi Patroli</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ASESMEN AKM & CRITICAL THINKING ==================== -->
+    <section id="view-asesmen" class="view-section hidden fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Asesmen Sumatif AKM & Berpikir Kritis</h2>
+          <p class="text-sm text-slate-500">Kerjakan 15 butir soal isian singkat sesuai naskah resmi SMA Negeri 9 Buru serta asesmen HOTS.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchAssessTab('akm')" id="asTabAkm" class="as-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white">A. Sumatif AKM (15 Soal)</button>
+          <button onclick="switchAssessTab('hots')" id="asTabHots" class="as-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">B. Critical Thinking (HOTS)</button>
+        </div>
+      </div>
+
+      <!-- SUB-TAB A: SIMULASI SUMATIF AKM KELAS XI -->
+      <div id="assess-akm" class="space-y-5">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+            <div>
+              <div class="text-xs font-bold text-ocean-700 uppercase">SMA Negeri 9 Buru • Kelas XI / Fase F • TP 2026/2027</div>
+              <h3 class="text-lg font-extrabold text-slate-900">Penilaian Sumatif Akhir Semester Ganjil (15 Isian Singkat)</h3>
+              <p class="text-xs text-slate-500">Soal No. 1, 2, 6, 7, 11 = 6 poin • Soal lainnya = 7 poin • Skor Maksimal = 100 • Waktu = 90 menit</p>
+            </div>
+            <div class="flex items-center gap-2.5 bg-slate-900 text-white px-4 py-2.5 rounded-2xl">
+              <span class="text-xs text-slate-300">Waktu:</span>
+              <span id="akmTimerDisplay" class="font-mono font-extrabold text-base text-amber-300">90:00</span>
+              <button onclick="toggleAkmTimer()" id="btnTimerToggle" class="ml-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">Mulai</button>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Nama Lengkap Siswa</label>
+              <input id="studentName" type="text" oninput="saveStudentMeta()" placeholder="Contoh: Ahmad Firdaus" class="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Kelas</label>
+              <input id="studentClass" type="text" oninput="saveStudentMeta()" placeholder="Contoh: XI-1" class="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Nomor Absen</label>
+              <input id="studentAbsen" type="text" oninput="saveStudentMeta()" placeholder="Contoh: 08" class="mt-1 w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+            <span class="text-base">🔒</span>
+            <div>
+              <strong>Keamanan Kisi-Kisi & Kunci Jawaban:</strong> Seluruh kisi-kisi, kartu soal, kunci jawaban resmi, dan rubrik penilaian dikunci dengan <strong>Sandi Guru</strong> di Portal Guru. Setelah mengumpulkan, kamu hanya menerima nilai dan persentase penguasaan per TP.
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Teks Wacana & 15 Soal -->
+        <div id="akmQuestionsContainer" class="space-y-6"></div>
+
+        <!-- Submit Controls -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-xs text-slate-600">
+            Periksa kembali setiap isian (termasuk satuan pada soal angka) sebelum mengumpulkan jawaban.
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="resetAkmAnswers()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50">Reset Isian</button>
+            <button onclick="submitAkm()" class="px-6 py-2.5 rounded-xl bg-ocean-700 text-white text-sm font-bold hover:bg-ocean-800 shadow-md">Kumpulkan & Hitung Nilai</button>
+          </div>
+        </div>
+
+        <!-- Result Box (No Answer Key Leaked!) -->
+        <div id="akmResultBox" class="hidden bg-gradient-to-br from-slate-900 to-ocean-900 text-white rounded-3xl p-6 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-cyan-300 font-bold">Hasil Penilaian Sumatif AKM</span>
+              <h4 id="akmResultHeadline" class="text-2xl font-extrabold mt-1">Nilai Kamu: 0 / 100</h4>
+              <p id="akmResultSub" class="text-xs text-sky-100 mt-1"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigate('evaluasi')" class="px-4 py-2.5 rounded-xl bg-white text-ocean-900 text-xs font-bold hover:bg-sky-50">Lihat Rapor Evaluasi →</button>
+              <button onclick="navigate('guru')" class="px-4 py-2.5 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold hover:bg-amber-400/30">🔒 Kunci & Kisi-Kisi (Guru)</button>
+            </div>
+          </div>
+          <div id="akmPerTpSummary" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2"></div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: CRITICAL THINKING ASSESSMENT (HOTS) -->
+      <div id="assess-hots" class="hidden space-y-6">
+        <!-- 1. Multiple Choice HOTS -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold">Bagian 1 • Multiple Choice Konseptual</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">Pilihan Ganda Berbasis Analisis Spasial & Maritim</h3>
+            </div>
+            <button onclick="gradeHotsMcq()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Periksa Skor PG</button>
+          </div>
+          <div id="hotsMcqContainer" class="space-y-4"></div>
+          <div id="hotsMcqResult" class="hidden p-4 rounded-2xl bg-indigo-50 border border-indigo-200 text-sm font-bold text-indigo-900"></div>
+        </div>
+
+        <!-- 2–5. Open-ended HOTS -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">Bagian 2–5 • Uraian Terbuka & Berpikir Kritis</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-1">Short Answer, Case Study, Problem Solving & Critical Thinking</h3>
+            <p class="text-xs text-slate-500 mt-1">Uraikan analisis, solusi, dan argumenmu berdasarkan bukti geografis. Pedoman penilaian & rubrik tersimpan aman di Portal Guru.</p>
+          </div>
+          <div id="hotsEssayContainer" class="space-y-5"></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <span id="essaySaveStatus" class="text-xs text-emerald-700 font-semibold"></span>
+            <div class="flex gap-2">
+              <button onclick="saveEssays(true)" class="px-5 py-2.5 rounded-xl bg-ocean-700 text-white text-xs font-bold hover:bg-ocean-800">Simpan Jawaban Uraian</button>
+              <button onclick="navigate('guru')" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100">🔒 Rubrik Penilaian (Guru)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EVALUASI & REFLEKSI ==================== -->
+    <section id="view-evaluasi" class="view-section hidden fade-in space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Evaluasi Pembelajaran & Refleksi Siswa</h2>
+          <p class="text-sm text-slate-500">Lihat ringkasan pencapaian kompetensimu per TP dan tuliskan refleksi proses belajarmu.</p>
+        </div>
+        <button onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800">🖨️ Cetak Laporan Belajar</button>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-ocean-800 to-teal-600 text-white">
+            <div class="text-xs text-sky-100 font-semibold">Nilai Akhir Asesmen</div>
+            <div id="evalFinalGrade" class="text-4xl font-extrabold mt-1">—</div>
+            <div id="evalPercent" class="text-xs text-cyan-200 mt-1">Persentase jawaban benar: 0%</div>
+          </div>
+          <div class="p-5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs font-bold text-emerald-800 uppercase">Kompetensi Dikuasai (≥75%)</div>
+            <ul id="evalMastered" class="mt-2 text-xs text-emerald-900 space-y-1.5">
+              <li>Kerjakan asesmen AKM & PG HOTS untuk melihat analisis kompetensi.</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-xs font-bold text-rose-800 uppercase">Materi Perlu Dipelajari Kembali</div>
+            <ul id="evalNeedReview" class="mt-2 text-xs text-rose-900 space-y-1.5">
+              <li>Belum ada data asesmen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Analisis Penguasaan per Tujuan Pembelajaran (TP 1.1 – TP 2.2)</h3>
+          <div id="evalTpBars" class="space-y-3"></div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-extrabold text-slate-700 uppercase mb-1">Umpan Balik Pembelajaran</div>
+            <p id="evalFeedbackText" class="text-xs sm:text-sm text-slate-600 leading-relaxed">Selesaikan modul materi, simulator, game, dan asesmen AKM untuk mendapatkan umpan balik pembelajaran.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div class="text-xs font-extrabold text-amber-800 uppercase mb-1">Rekomendasi Aktivitas Berikutnya</div>
+            <div id="evalRecommendation" class="text-xs sm:text-sm text-amber-900 leading-relaxed">Coba Simulator Zona Waktu dan Radar Maritim UNCLOS 1982 di menu Materi.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Reflection -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-ocean-50 text-ocean-700 text-[11px] font-bold">Student Reflection</span>
+          <h3 class="text-lg font-extrabold text-slate-900 mt-1">Refleksi Diri Siswa</h3>
+          <p class="text-xs text-slate-500">Evaluasi pengalaman belajarmu hari ini secara jujur.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Materi atau simulator mana yang paling membantumu memahami posisi strategis Indonesia?</label>
+            <textarea id="ref1" rows="3" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" placeholder="Tuliskan pengalaman belajarmu..."></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Bagian hitungan atau konsep mana (waktu lokal, mil laut, lempeng, atau ZEE) yang masih perlu kamu latih lagi?</label>
+            <textarea id="ref2" rows="3" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" placeholder="Tuliskan bagian yang masih menantang..."></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Sebagai pelajar di Maluku (Pulau Buru), sikap apa yang penting dimiliki untuk menjaga kedaulatan laut & kesiapsiagaan gempa?</label>
+            <textarea id="ref3" rows="3" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" placeholder="Tuliskan refleksi sikapmu..."></textarea>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col justify-between">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-2">4. Tingkat kesiapanmu menghadapi Sumatif Akhir Semester Geografi Kelas XI:</label>
+              <div class="flex gap-2">
+                <button type="button" onclick="setConfidence(1)" data-c="1" class="conf-btn flex-1 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold hover:bg-ocean-50">1<br/><span class="font-normal text-[10px]">Perlu Latihan</span></button>
+                <button type="button" onclick="setConfidence(2)" data-c="2" class="conf-btn flex-1 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold hover:bg-ocean-50">2<br/><span class="font-normal text-[10px]">Cukup</span></button>
+                <button type="button" onclick="setConfidence(3)" data-c="3" class="conf-btn flex-1 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold hover:bg-ocean-50">3<br/><span class="font-normal text-[10px]">Siap</span></button>
+                <button type="button" onclick="setConfidence(4)" data-c="4" class="conf-btn flex-1 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold hover:bg-ocean-50">4<br/><span class="font-normal text-[10px]">Sangat Siap</span></button>
+              </div>
+            </div>
+            <div class="mt-4 flex items-center justify-between">
+              <span id="refSavedMsg" class="text-xs font-semibold text-emerald-700"></span>
+              <button onclick="saveReflection()" class="px-5 py-2 rounded-xl bg-ocean-700 text-white text-xs font-bold hover:bg-ocean-800">Simpan Refleksi</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PORTAL GURU (TERKUNCI SANDI) ==================== -->
+    <section id="view-guru" class="view-section hidden fade-in space-y-6">
+      <!-- Password Gate -->
+      <div id="teacherGate" class="max-w-md mx-auto my-8 bg-white rounded-3xl p-8 border border-amber-200 shadow-lg text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase">Area Khusus Guru</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-2">Akses Kisi-Kisi & Kunci Jawaban</h2>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            Halaman ini dilindungi sandi agar siswa tidak dapat melihat <strong>Kisi-Kisi, Rekap Sebaran, Kartu Soal (1–15), Kunci Jawaban Resmi, dan Rubrik Penilaian HOTS</strong>.
+          </p>
+        </div>
+
+        <form onsubmit="unlockTeacherPortal(event)" class="space-y-3 text-left">
+          <div>
+            <label class="text-xs font-bold text-slate-700">Sandi Guru</label>
+            <div class="relative mt-1">
+              <input id="teacherPasswordInput" type="password" autocomplete="off" required placeholder="Masukkan sandi guru..." class="w-full px-4 py-3 pr-16 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              <button type="button" onclick="togglePassVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 hover:text-slate-800">Lihat</button>
+            </div>
+          </div>
+          <div id="teacherAuthError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-xl">
+            Sandi salah! Akses ditolak. Halaman ini khusus untuk pendidik.
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm shadow transition">
+            Buka Portal Guru 🔓
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Teacher Panel -->
+      <div id="teacherPanel" class="hidden space-y-6">
+        <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold uppercase">Akses Guru Aktif 🔓</span>
+            <h2 class="text-2xl font-extrabold mt-1">Kisi-Kisi, Kartu Soal & Kunci Jawaban Resmi</h2>
+            <p class="text-xs text-amber-100 mt-0.5">SMA Negeri 9 Buru • Geografi Kelas XI / Fase F • Semester Ganjil TP 2026/2027</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-white/20 hover:bg-white/30 text-xs font-bold">🖨️ Cetak</button>
+            <button onclick="lockTeacherPortal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">🔒 Kunci Kembali</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="switchTeacherTab('kisikisi')" id="tTabKisikisi" class="t-tab px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white">1. Kisi-Kisi & Kunci AKM</button>
+          <button onclick="switchTeacherTab('kartu')" id="tTabKartu" class="t-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">2. Kartu Soal (1–15)</button>
+          <button onclick="switchTeacherTab('rubrik')" id="tTabRubrik" class="t-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">3. Kunci & Rubrik HOTS</button>
+          <button onclick="switchTeacherTab('pengaturan')" id="tTabPengaturan" class="t-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200">4. Ganti Sandi</button>
+        </div>
+
+        <div id="teacherDynamicContent"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATA MATERI, AKTIVITAS, GAME, ASESMEN & DOKUMEN RESMI KELAS XI / FASE F
+    // =========================================================================
+
+    const PLATES_DATA = {
+      eurasia: {
+        title: 'Lempeng Eurasia (Utara & Barat Indonesia)',
+        desc: 'Menjadi lempeng benua utama tempat sebagian besar wilayah Sumatra, Jawa, Kalimantan, dan Sulawesi bagian barat berada. Menjadi lempeng penopang yang ditunjam oleh Lempeng Indo-Australia dari selatan.'
+      },
+      indo: {
+        title: 'Lempeng Indo-Australia (Bergerak ke Utara)',
+        desc: 'Bergerak ke utara dan menunjam (subduksi) di bawah Lempeng Eurasia di sisi selatan Pulau Sumatra, Jawa, dan Nusa Tenggara. Memicu gempa megathrust dan membentuk busur gunung api aktif Sirkum Mediterania.'
+      },
+      pasifik: {
+        title: 'Lempeng Pasifik (Timur Indonesia)',
+        desc: 'Bergerak ke barat bertemu Lempeng Eurasia dan Indo-Australia di sekitar Maluku (Laut Banda) hingga Papua. Pertemuan tiga lempeng ini membentuk zona tektonik sangat aktif penyebab gempa tektonik di sekitar Pulau Buru.'
+      }
+    };
+
+    const GLOSSARY_DATA = [
+      { term: 'Letak Astronomis', def: 'Letak wilayah berdasarkan garis lintang dan bujur. Indonesia berada pada 6° LU–11° LS dan 95° BT–141° BT.' },
+      { term: 'Iklim Tropis (Tropika)', def: 'Iklim wilayah di antara 23,5° LU dan 23,5° LS yang bersuhu hangat sepanjang tahun dan memiliki dua musim.' },
+      { term: 'Meridian Daerah Waktu', def: 'Garis bujur acuan zona waktu: WIB = 105° BT, WITA = 120° BT, WIT = 135° BT (selisih 15° = 1 jam; 1° = 4 menit).' },
+      { term: 'Posisi Silang', def: 'Letak geografis strategis Indonesia di antara Benua Asia–Australia serta Samudra Hindia–Pasifik.' },
+      { term: 'Subduksi Lempeng', def: 'Proses penunjaman satu lempeng tektonik ke bawah lempeng lain, misal Lempeng Indo-Australia di bawah Eurasia.' },
+      { term: 'Gempa Tektonik', def: 'Gempa yang disebabkan pergeseran lempeng bumi/sesar — seperti gempa yang sering dirasakan warga Namrole, Pulau Buru.' },
+      { term: 'Tanah Vulkanik', def: 'Tanah hasil pelapukan material letusan gunung api yang kaya mineral sehingga sangat subur bagi pertanian.' },
+      { term: 'Deklarasi Djuanda (1957)', def: 'Pernyataan 13 Desember 1957 tentang penarikan garis pangkal lurus pulau terluar sehingga luas perairan RI bertambah dan menyatu.' },
+      { term: 'UNCLOS 1982', def: 'Konvensi Hukum Laut PBB yang diratifikasi Indonesia lewat UU No. 17 Tahun 1985, mengatur Laut Teritorial 12 mil dan ZEE 200 mil laut.' },
+      { term: 'Laut Teritorial', def: 'Zona laut selebar 12 mil laut (22,224 km) dari garis pangkal tempat negara memiliki kedaulatan penuh.' },
+      { term: 'ZEE (Zona Ekonomi Eksklusif)', def: 'Zona maritim hingga 200 mil laut dari garis pangkal di mana Indonesia memiliki hak berdaulat atas sumber daya alam lautnya.' },
+      { term: 'Mil Laut (Nautical Mile)', def: 'Satuan jarak pelayaran internasional di mana 1 mil laut setara dengan 1,852 km.' }
+    ];
+
+    // Aktivitas 1: 5 Pin Peta Nusantara
+    const MAP_PINS = [
+      {
+        title: '1. Selat Malaka (Jalur Pelayaran Dunia)',
+        context: 'Sebuah kapal tanker berlayar dari Samudra Hindia menuju Laut Cina Selatan melalui celah terpendek antara Pulau Sumatra dan Semenanjung Malaya.',
+        question: 'Selat strategis yang dilalui kapal tersebut sebagai wujud posisi silang Indonesia adalah...',
+        options: ['Selat Sunda', 'Selat Malaka', 'Selat Makassar'],
+        correct: 1,
+        explanation: 'Tepat! Selat Malaka terletak di antara Pulau Sumatra dan Semenanjung Malaya, menjadi jalur perdagangan tersibuk dunia.'
+      },
+      {
+        title: '2. Selatan Jawa & Zona Subduksi',
+        context: 'Di selatan Sumatra dan Jawa, lempeng samudra bergerak ke utara menunjam ke bawah Lempeng Eurasia sehingga membentuk deretan gunung api dengan tanah sangat subur.',
+        question: 'Lempeng yang menunjam ke bawah Lempeng Eurasia tersebut adalah...',
+        options: ['Lempeng Indo-Australia', 'Lempeng Pasifik', 'Lempeng Antartika'],
+        correct: 0,
+        explanation: 'Benar! Lempeng Indo-Australia bergerak ke utara dan menunjam di bawah Lempeng Eurasia.'
+      },
+      {
+        title: '3. Pulau Buru & Namrole (3° LS, 126° BT)',
+        context: 'Pulau Buru terletak pada 3° LS dan 126° BT (zona WIT). Pulau ini tidak memiliki gunung api aktif, namun warga Namrole cukup sering merasakan getaran gempa.',
+        question: 'Berdasarkan kondisi geologisnya, gempa di Namrole tergolong gempa...',
+        options: ['Gempa vulkanik', 'Gempa tektonik', 'Gempa runtuhan'],
+        correct: 1,
+        explanation: 'Tepat sekali! Karena tak ada gunung api aktif dan dekat pertemuan lempeng di Laut Banda, gempa di Buru adalah gempa tektonik.'
+      },
+      {
+        title: '4. Pulau Timor (Perbatasan Darat)',
+        context: 'Indonesia memiliki 3 negara tetangga yang berbatasan langsung di darat: Malaysia di Kalimantan, Papua Nugini di Papua, dan satu negara lagi di Pulau Timor.',
+        question: 'Negara yang berbatasan darat dengan Indonesia di Pulau Timor adalah...',
+        options: ['Australia', 'Brunei Darussalam', 'Timor Leste'],
+        correct: 2,
+        explanation: 'Mantap! Timor Leste berbatasan darat langsung dengan Provinsi Nusa Tenggara Timur di Pulau Timor.'
+      },
+      {
+        title: '5. Laut Banda (Jarak 150 Mil Laut dari Pulau Buru)',
+        context: 'Nelayan Namrole melaporkan kapal ikan asing tanpa izin sedang menangkap ikan di Laut Banda pada jarak 150 mil laut dari garis pangkal Pulau Buru.',
+        question: 'Zona maritim tempat kapal itu beroperasi dan status hukum kegiatannya adalah...',
+        options: ['Laut Lepas — bukan pelanggaran', 'ZEE — pelanggaran hak berdaulat RI', 'Laut Teritorial — bukan pelanggaran'],
+        correct: 1,
+        explanation: 'Cerdas! Jarak 150 mil laut berada di dalam ZEE (batas 200 mil laut), sehingga penangkapan ikan asing tanpa izin merupakan pelanggaran hak berdaulat RI.'
+      }
+    ];
+
+    // Aktivitas 3: Matching
+    const MATCH_PAIRS = [
+      { id: 'm1', left: 'Letak Lintang (6° LU–11° LS)', right: 'Menyebabkan iklim tropis & 2 musim' },
+      { id: 'm2', left: 'Selisih 15° Bujur', right: 'Setara selisih waktu 1 jam (1° = 4 menit)' },
+      { id: 'm3', left: 'Posisi Silang Indonesia', right: 'Di antara 2 benua & 2 samudra' },
+      { id: 'm4', left: 'Deklarasi Djuanda 1957', right: 'Memperluas perairan RI lewat garis pangkal lurus' },
+      { id: 'm5', left: 'Laut Teritorial (12 mil laut)', right: 'Setara jarak 22,224 km dari garis pangkal' },
+      { id: 'm6', left: 'ZEE (200 mil laut)', right: 'Hak berdaulat RI atas sumber daya ikan laut' }
+    ];
+
+    // Game 1: 9 Soal Bertahap (3 Level x 3 Soal)
+    const GAME1_QUESTIONS = [
+      // Level 1: Astronomis & Waktu
+      { level: 1, q: 'Indonesia terletak antara 6° LU–11° LS (di antara 23,5° LU dan 23,5° LS). Iklim wilayah Indonesia adalah...', opts: ['Subtropis', 'Tropis', 'Sedang', 'Kutub'], ans: 1, exp: 'Wilayah di antara 23,5° LU dan 23,5° LS beriklim tropis (tropika).' },
+      { level: 1, q: 'Koordinat Pulau Buru adalah 3° LS dan 126° BT. Artinya Pulau Buru berada di belahan bumi bagian...', opts: ['Utara dan barat', 'Utara dan timur', 'Selatan dan barat', 'Selatan dan timur'], ans: 3, exp: 'LS berarti belahan selatan dan BT berarti belahan timur.' },
+      { level: 1, q: 'Jika kelas daring di Namrole dimulai pukul 07.00 WIT, pukul berapa peserta di Medan (WIB) mengikuti kelas itu?', opts: ['05.00 WIB', '06.00 WIB', '08.00 WIB', '09.00 WIB'], ans: 0, exp: 'Selisih WIT (135° BT) dan WIB (105° BT) adalah 30° = 2 jam. WIB lebih lambat 2 jam → 05.00 WIB.' },
+      // Level 2: Geografis & Geologis
+      { level: 2, q: 'Selat yang menjadi jalur terpendek kapal tanker dari Samudra Hindia menuju Laut Cina Selatan antara Sumatra dan Semenanjung Malaya adalah...', opts: ['Selat Bali', 'Selat Malaka', 'Selat Lombok', 'Selat Karimata'], ans: 1, exp: 'Selat Malaka memisahkan Pulau Sumatra dan Semenanjung Malaya.' },
+      { level: 2, q: 'Lempeng yang bergerak ke utara dan menunjam di bawah Lempeng Eurasia di selatan Sumatra–Jawa adalah...', opts: ['Lempeng Pasifik', 'Lempeng Filipina', 'Lempeng Indo-Australia', 'Lempeng Nazca'], ans: 2, exp: 'Lempeng Indo-Australia menunjam di bawah Lempeng Eurasia.' },
+      { level: 2, q: 'Alasan geologis utama mengapa penduduk Pulau Jawa tetap bertani di lereng gunung api meski rawan letusan adalah...', opts: ['Harga bibit lebih murah', 'Material vulkanik membuat tanah sangat subur', 'Tidak pernah terjadi hujan', 'Dekat pelabuhan internasional'], ans: 1, exp: 'Abu dan mineral vulkanik membuat tanah lereng gunung api sangat subur.' },
+      // Level 3: Batas, Luas & UNCLOS
+      { level: 3, q: 'Dengan luas perairan 3.273.810 km² dari total 5.193.250 km², persentase luas perairan Indonesia (dibulatkan) adalah...', opts: ['37%', '50%', '63%', '75%'], ans: 2, exp: '(3.273.810 / 5.193.250) × 100% = 63,04% ≈ 63%.' },
+      { level: 3, q: 'Lebar Laut Teritorial Indonesia adalah 12 mil laut (1 mil laut = 1,852 km). Jarak tersebut setara dengan...', opts: ['12,000 km', '18,520 km', '22,224 km', '37,040 km'], ans: 2, exp: '12 × 1,852 km = 22,224 km (± 22,2 km).' },
+      { level: 3, q: 'Dampak utama Deklarasi Djuanda 13 Desember 1957 dibandingkan aturan sebelumnya (3 mil laut) terhadap luas perairan Indonesia adalah...', opts: ['Berkurang drastis', 'Tetap sama', 'Bertambah (meluas)', 'Menghilangkan pulau terluar'], ans: 2, exp: 'Penarikan garis pangkal lurus menyatukan laut antar-pulau sehingga luas perairan RI bertambah besar.' }
+    ];
+
+    // Game 2: 5 Misi Komandan Patroli Maritim & Mitigasi
+    const GAME2_MISSIONS = [
+      {
+        title: 'Misi 1: Laporan Kapal Ikan Asing di Laut Banda',
+        scenario: 'Radar nelayan Namrole mendeteksi kapal ikan berbendera asing tanpa izin menangkap tuna pada jarak 150 mil laut dari garis pangkal Pulau Buru. Sebagai Komandan Patroli, bagaimana analisis hukummu?',
+        choices: [
+          { text: 'Kapal berada di ZEE Indonesia (batas 200 mil laut); ini pelanggaran hak berdaulat RI dan harus ditindak!', pts: 20, ok: true, fb: 'Tepat! 150 mil laut masih di dalam ZEE (0–200 mil laut). Penangkapan ikan asing tanpa izin adalah pelanggaran.' },
+          { text: 'Biarkan saja karena jaraknya sudah lebih dari 12 mil laut sehingga dianggap laut bebas.', pts: 0, ok: false, fb: 'Keliru! Di luar 12 mil hingga 200 mil laut masih merupakan ZEE di mana Indonesia punya hak berdaulat atas ikan.' },
+          { text: 'Kapal berada di dalam batas darat Pulau Timor.', pts: 0, ok: false, fb: 'Tidak relevan dengan koordinat Laut Banda.' }
+        ]
+      },
+      {
+        title: 'Misi 2: Koordinasi Jam Operasi Lintas Zona Waktu',
+        scenario: 'Markas Pusat di Jakarta (WIB — 105° BT) memerintahkan operasi serentak tepat pukul 06.00 WIB. Pukul berapa kapal patroli di Namrole (WIT — 135° BT) harus mulai bergerak?',
+        choices: [
+          { text: 'Pukul 04.00 WIT', pts: 0, ok: false, fb: 'Terbalik! WIT lebih cepat 2 jam daripada WIB.' },
+          { text: 'Pukul 07.00 WIT', pts: 5, ok: false, fb: 'Itu waktu WITA (+1 jam). Namrole berada di WIT (+2 jam dari WIB).' },
+          { text: 'Pukul 08.00 WIT', pts: 20, ok: true, fb: 'Sempurna! Selisih 135° BT – 105° BT = 30° = +2 jam, sehingga 06.00 WIB = 08.00 WIT.' }
+        ]
+      },
+      {
+        title: 'Misi 3: Edukasi Kesiapsiagaan Gempa di Namrole',
+        scenario: 'Warga bertanya mengapa Namrole sering mengalami gempa padahal di Pulau Buru tidak ada gunung api aktif. Penjelasan ilmiah mana yang kamu sampaikan?',
+        choices: [
+          { text: 'Itu adalah gempa tektonik akibat letak Maluku dekat pertemuan lempeng aktif di sekitar Laut Banda.', pts: 20, ok: true, fb: 'Tepat! Penjelasan geologis ini akurat dan membantu warga memahami pentingnya mitigasi gempa tektonik.' },
+          { text: 'Itu hanya akibat angin musim hujan dari Samudra Hindia.', pts: 0, ok: false, fb: 'Salah! Angin musim memengaruhi cuaca, bukan pemicu gempa bumi.' },
+          { text: 'Karena ada gunung api rahasia di bawah kota Namrole.', pts: 0, ok: false, fb: 'Kurang tepat! Pulau Buru bukan pulau vulkanik.' }
+        ]
+      },
+      {
+        title: 'Misi 4: Pengamanan Jalur Pelayaran Posisi Silang',
+        scenario: 'Sebuah konvoi kapal niaga dari Samudra Hindia menuju Laut Cina Selatan meminta rute paling singkat di antara Pulau Sumatra dan Semenanjung Malaya. Jalur mana yang kamu arahkan?',
+        choices: [
+          { text: 'Memutar ke selatan Jawa lalu ke Laut Arafura.', pts: 5, ok: false, fb: 'Terlalu jauh dan bukan rute terpendek.' },
+          { text: 'Melalui Selat Malaka dengan pengawalan keselamatan navigasi.', pts: 20, ok: true, fb: 'Benar! Selat Malaka adalah jalur terpendek dan tersibuk antara Samudra Hindia dan Laut Cina Selatan.' },
+          { text: 'Melalui jalur darat Pulau Kalimantan.', pts: 0, ok: false, fb: 'Kapal tanker tidak mungkin melintasi daratan.' }
+        ]
+      },
+      {
+        title: 'Misi 5: Menjaga Perbatasan Darat Timur Indonesia',
+        scenario: 'Tim pemetaan perbatasan darat nasional akan melakukan patroli patok batas darat RI di Pulau Timor. Negara tetangga mana yang menjadi mitra koordinasi di pulau tersebut?',
+        choices: [
+          { text: 'Malaysia', pts: 0, ok: false, fb: 'Malaysia berbatasan darat dengan RI di Pulau Kalimantan.' },
+          { text: 'Papua Nugini', pts: 0, ok: false, fb: 'Papua Nugini berbatasan darat dengan RI di Pulau Papua.' },
+          { text: 'Timor Leste', pts: 20, ok: true, fb: 'Tepat! Timor Leste adalah negara yang berbatasan darat dengan Indonesia di Pulau Timor.' }
+        ]
+      }
+    ];
+
+    // 3 Teks Wacana Resmi + 15 Soal AKM Asli dari Dokumen SMA Negeri 9 Buru (Kelas XI)
+    const AKM_TEXTS = [
+      {
+        id: 1,
+        title: 'Teks 1 – Mengajar Lintas Zona Waktu dari Namrole',
+        range: 'Untuk menjawab soal nomor 1–5',
+        paragraphs: [
+          'Pak Laode, seorang guru SMA di Namrole, Kabupaten Buru Selatan, Maluku, mengadakan kelas daring bersama sahabatnya yang tinggal di Kota Medan, Sumatra Utara (WIB). Pulau Buru, tempat Pak Laode tinggal, terletak di sekitar 3° LS dan 126° BT. Kelas daring itu dimulai tepat pukul 07.00 WIT.',
+          'Secara astronomis, Indonesia terletak antara 6° LU–11° LS dan 95° BT–141° BT. Bentangan bujur yang lebar ini membuat Indonesia dibagi menjadi tiga daerah waktu. WIB berpedoman pada meridian 105° BT, WITA pada 120° BT, dan WIT pada 135° BT. Setiap selisih bujur 15° setara dengan selisih waktu 1 jam, atau setiap 1° bujur setara dengan 4 menit.',
+          'Pak Laode bercerita bahwa di Namrole suhu udara relatif tinggi sepanjang tahun dan hanya dikenal musim hujan dan musim kemarau. Sebaliknya, sahabatnya yang pernah belajar di Moskwa, Rusia (sekitar 56° LU), mengalami empat musim dengan suhu yang sangat berbeda antara musim panas dan musim dingin.'
+        ]
+      },
+      {
+        id: 2,
+        title: 'Teks 2 – Pulau Buru: Dua Samudra, Tiga Lempeng',
+        range: 'Untuk menjawab soal nomor 6–10',
+        paragraphs: [
+          'Indonesia terletak di antara dua benua, yaitu Benua Asia dan Benua Australia, serta di antara dua samudra, yaitu Samudra Hindia dan Samudra Pasifik. Letak ini menjadikan perairan Indonesia sebagai jalur pelayaran dan perdagangan internasional yang sangat sibuk.',
+          'Secara geologis, Indonesia berada di pertemuan tiga lempeng tektonik besar, yaitu Lempeng Eurasia, Lempeng Pasifik, dan Lempeng Indo-Australia. Wilayah ini juga dilalui dua jalur pegunungan muda, yaitu Sirkum Pasifik dan Sirkum Mediterania. Akibatnya, Indonesia memiliki banyak gunung api dan rawan gempa bumi.',
+          'Pulau Buru bukan pulau vulkanik karena tidak memiliki gunung api aktif. Meskipun demikian, warga Namrole cukup sering merasakan gempa bumi karena Maluku berada di dekat zona pertemuan lempeng di sekitar Laut Banda. Di Pulau Jawa yang memiliki banyak gunung api, penduduk tetap padat bermukim dan bertani di lereng gunung walaupun daerah itu rawan letusan.'
+        ]
+      },
+      {
+        id: 3,
+        title: 'Teks 3 – Laut Banda, Nelayan Namrole, dan Batas Negara',
+        range: 'Untuk menjawab soal nomor 11–15',
+        paragraphs: [
+          'Indonesia adalah negara kepulauan dengan lebih dari 17.000 pulau. Luas daratannya sekitar 1.919.440 km² dan luas perairannya sekitar 3.273.810 km², sehingga luas seluruh wilayahnya sekitar 5.193.250 km². Di darat, Indonesia berbatasan langsung dengan Malaysia di Pulau Kalimantan, Papua Nugini di Pulau Papua, dan satu negara tetangga lain di Pulau Timor.',
+          'Sebelum tahun 1957, lebar laut teritorial Indonesia hanya 3 mil laut dari garis pantai masing-masing pulau, sehingga laut di antara pulau-pulau dianggap sebagai laut bebas. Melalui Deklarasi Djuanda (13 Desember 1957), Indonesia menarik garis pangkal lurus yang menghubungkan titik-titik terluar pulau-pulaunya, sehingga laut di antara pulau menjadi bagian dari wilayah kedaulatan Indonesia.',
+          'Hukum laut internasional (UNCLOS 1982) yang diratifikasi Indonesia melalui UU No. 17 Tahun 1985 mengatur laut teritorial selebar 12 mil laut dan Zona Ekonomi Eksklusif (ZEE) selebar 200 mil laut, keduanya diukur dari garis pangkal. Nelayan Namrole biasa menangkap ikan di Laut Banda. Suatu hari mereka melaporkan sebuah kapal ikan asing tanpa izin yang mengambil ikan pada jarak 150 mil laut dari garis pangkal Pulau Buru. (Catatan: 1 mil laut = 1,852 km.)'
+        ]
+      }
+    ];
+
+    const AKM_QUESTIONS = [
+      { no: 1, teks: 1, tp: 'TP 1.1', tpDesc: 'Menjelaskan letak astronomis Indonesia dan pengaruhnya terhadap iklim dan waktu.', materi: 'Letak astronomis Indonesia', level: 'L1 (C2 – Memahami)', expLearn: 'Memahami', dimensi: 'Pengetahuan', indikator: 'Disajikan teks wacana letak astronomis, peserta didik dapat menyimpulkan jenis iklim Indonesia berdasarkan rentang lintangnya.', text: 'Indonesia terletak pada 6° LU–11° LS, yaitu di antara 23,5° LU dan 23,5° LS. Berdasarkan letak astronomis tersebut, Indonesia termasuk wilayah yang beriklim ....', type: 'single', placeholder: 'Ketik jenis iklim...', key: 'tropis (tropika)', accepted: ['tropis', 'tropika', 'iklim tropis', 'iklim tropika'], score: 6 },
+      { no: 2, teks: 1, tp: 'TP 1.1', tpDesc: 'Menjelaskan letak astronomis Indonesia dan pengaruhnya terhadap iklim dan waktu.', materi: 'Letak astronomis Indonesia', level: 'L1 (C2 – Memahami)', expLearn: 'Memahami', dimensi: 'Pengetahuan', indikator: 'Disajikan koordinat Pulau Buru, peserta didik dapat menentukan posisinya pada belahan bumi.', text: 'Berdasarkan koordinat 3° LS dan 126° BT, Pulau Buru berada di belahan bumi bagian ... (utara/selatan) dan ... (barat/timur).', type: 'dual', labelA: 'Utara / Selatan', labelB: 'Barat / Timur', acceptedA: ['selatan', 'bagian selatan'], acceptedB: ['timur', 'bagian timur'], key: 'selatan dan timur', score: 6 },
+      { no: 3, teks: 1, tp: 'TP 1.1', tpDesc: 'Menjelaskan letak astronomis Indonesia dan pengaruhnya terhadap iklim dan waktu.', materi: 'Letak astronomis Indonesia', level: 'L2 (C3 – Menerapkan)', expLearn: 'Mengaplikasi', dimensi: 'Keterampilan Proses', indikator: 'Disajikan data meridian daerah waktu dan jam kegiatan, peserta didik dapat menghitung waktu di daerah waktu lain.', text: 'Jika kelas daring dimulai pukul 07.00 WIT, maka sahabat Pak Laode di Medan mengikuti kelas tersebut pada pukul ... WIB.', type: 'single', placeholder: 'Contoh: 05.00 WIB', key: '05.00 WIB', accepted: ['05.00 wib', '05:00 wib', '05.00', '05:00', '5.00 wib', '5:00 wib', '5.00', '5', '05', 'pukul 05.00 wib'], score: 7 },
+      { no: 4, teks: 1, tp: 'TP 1.1', tpDesc: 'Menjelaskan letak astronomis Indonesia dan pengaruhnya terhadap iklim dan waktu.', materi: 'Letak astronomis Indonesia', level: 'L2 (C3 – Menerapkan)', expLearn: 'Mengaplikasi', dimensi: 'Keterampilan Proses', indikator: 'Disajikan batas bujur wilayah Indonesia, peserta didik dapat menghitung selisih waktu lokal antara ujung barat dan ujung timur.', text: 'Hitunglah selisih waktu lokal antara ujung barat (95° BT) dan ujung timur (141° BT) wilayah Indonesia! Tuliskan jawaban dalam jam dan menit: ... jam ... menit.', type: 'dual', labelA: 'Jam (angka)', labelB: 'Menit (angka)', acceptedA: ['3', '3 jam'], acceptedB: ['4', '04', '4 menit'], key: '3 jam 4 menit', score: 7 },
+      { no: 5, teks: 1, tp: 'TP 1.1', tpDesc: 'Menjelaskan letak astronomis Indonesia dan pengaruhnya terhadap iklim dan waktu.', materi: 'Letak astronomis Indonesia', level: 'L3 (C4 – Menganalisis)', expLearn: 'Mengaplikasi', dimensi: 'Pengetahuan', indikator: 'Disajikan perbandingan musim di Namrole dan Moskwa, peserta didik dapat menganalisis faktor letak astronomis penyebab perbedaan musim.', text: 'Moskwa (56° LU) mengalami empat musim, sedangkan Namrole (3° LS) hanya mengalami dua musim. Faktor letak astronomis yang paling menjelaskan perbedaan tersebut adalah perbedaan letak ... (lintang/bujur).', type: 'single', placeholder: 'lintang / bujur', key: 'lintang', accepted: ['lintang', 'garis lintang', 'letak lintang'], score: 7 },
+      { no: 6, teks: 2, tp: 'TP 1.2', tpDesc: 'Menjelaskan letak geografis Indonesia dan pengaruhnya terhadap kehidupan.', materi: 'Letak geografis Indonesia', level: 'L1 (C2 – Memahami)', expLearn: 'Memahami', dimensi: 'Pengetahuan', indikator: 'Disajikan teks wacana letak geografis, peserta didik dapat menjelaskan istilah posisi Indonesia di antara dua benua dan dua samudra.', text: 'Posisi Indonesia di antara dua benua dan dua samudra yang menguntungkan sebagai jalur perdagangan dunia disebut posisi ....', type: 'single', placeholder: 'Ketik istilah posisi...', key: 'silang', accepted: ['silang', 'posisi silang', 'silang dunia'], score: 6 },
+      { no: 7, teks: 2, tp: 'TP 1.3', tpDesc: 'Menganalisis letak geologis Indonesia dan pengaruhnya.', materi: 'Letak geologis Indonesia', level: 'L1 (C2 – Memahami)', expLearn: 'Memahami', dimensi: 'Pengetahuan', indikator: 'Disajikan teks wacana letak geologis, peserta didik dapat mengidentifikasi lempeng yang menunjam di bawah Lempeng Eurasia.', text: 'Lempeng yang bergerak ke utara dan menunjam di bawah Lempeng Eurasia di sisi selatan Pulau Sumatra dan Jawa adalah Lempeng ....', type: 'single', placeholder: 'Nama lempeng...', key: 'Indo-Australia', accepted: ['indo-australia', 'indo australia', 'lempeng indo-australia', 'lempeng indo australia', 'hindia-australia', 'australia'], score: 6 },
+      { no: 8, teks: 2, tp: 'TP 1.2', tpDesc: 'Menjelaskan letak geografis Indonesia dan pengaruhnya terhadap kehidupan.', materi: 'Letak geografis Indonesia', level: 'L2 (C3 – Menerapkan)', expLearn: 'Mengaplikasi', dimensi: 'Keterampilan Proses', indikator: 'Disajikan situasi pelayaran internasional, peserta didik dapat menentukan selat yang dilalui sebagai penerapan posisi silang Indonesia.', text: 'Sebuah kapal tanker dari Samudra Hindia menuju Laut Cina Selatan melalui jalur terpendek antara Pulau Sumatra dan Semenanjung Malaya. Selat yang dilalui kapal tersebut adalah Selat ....', type: 'single', placeholder: 'Nama selat...', key: 'Malaka', accepted: ['malaka', 'selat malaka'], score: 7 },
+      { no: 9, teks: 2, tp: 'TP 1.3', tpDesc: 'Menganalisis letak geologis Indonesia dan pengaruhnya.', materi: 'Letak geologis Indonesia', level: 'L3 (C4 – Menganalisis)', expLearn: 'Mengaplikasi', dimensi: 'Pengetahuan', indikator: 'Disajikan fakta kebencanaan di Pulau Buru, peserta didik dapat menyimpulkan jenis gempa yang terjadi berdasarkan letak geologisnya.', text: 'Pulau Buru tidak memiliki gunung api aktif, tetapi warga Namrole sering merasakan gempa. Gempa bumi tersebut lebih tepat digolongkan sebagai gempa ....', type: 'single', placeholder: 'Jenis gempa...', key: 'tektonik', accepted: ['tektonik', 'gempa tektonik'], score: 7 },
+      { no: 10, teks: 2, tp: 'TP 1.3', tpDesc: 'Menganalisis letak geologis Indonesia dan pengaruhnya.', materi: 'Letak geologis Indonesia', level: 'L3 (C4 – Menganalisis)', expLearn: 'Mengaplikasi', dimensi: 'Pengetahuan', indikator: 'Disajikan fenomena permukiman di lereng gunung api, peserta didik dapat menganalisis alasan geologis penduduk tetap bertani di daerah rawan letusan.', text: 'Penduduk Jawa tetap bertani di lereng gunung api walaupun rawan letusan. Alasan geologis utamanya adalah material vulkanik yang menjadikan tanah di daerah itu ....', type: 'single', placeholder: 'Sifat tanah...', key: 'subur', accepted: ['subur', 'sangat subur', 'tanah subur', 'menjadi subur'], score: 7 },
+      { no: 11, teks: 3, tp: 'TP 2.1', tpDesc: 'Mengidentifikasi batas wilayah darat dan laut Indonesia.', materi: 'Batas wilayah darat dan laut Indonesia', level: 'L1 (C2 – Memahami)', expLearn: 'Memahami', dimensi: 'Pengetahuan', indikator: 'Disajikan teks wacana batas wilayah, peserta didik dapat mengidentifikasi negara yang berbatasan darat dengan Indonesia di Pulau Timor.', text: 'Selain Malaysia dan Papua Nugini, negara yang berbatasan darat dengan Indonesia di Pulau Timor adalah ....', type: 'single', placeholder: 'Nama negara...', key: 'Timor Leste', accepted: ['timor leste', 'timor-leste', 'timorleste'], score: 6 },
+      { no: 12, teks: 3, tp: 'TP 2.2', tpDesc: 'Menganalisis luas wilayah dan zona maritim Indonesia.', materi: 'Luas wilayah dan zona maritim Indonesia', level: 'L2 (C3 – Menerapkan)', expLearn: 'Mengaplikasi', dimensi: 'Keterampilan Proses', indikator: 'Disajikan data luas daratan dan perairan, peserta didik dapat menghitung persentase luas perairan terhadap luas seluruh wilayah Indonesia.', text: 'Berdasarkan data luas wilayah pada teks, persentase luas perairan terhadap luas seluruh wilayah Indonesia adalah ... % (dibulatkan ke bilangan bulat terdekat).', type: 'single', placeholder: 'Contoh: 63%', key: '63%', accepted: ['63%', '63 %', '63', '63 persen'], score: 7 },
+      { no: 13, teks: 3, tp: 'TP 2.2', tpDesc: 'Menganalisis luas wilayah dan zona maritim Indonesia.', materi: 'Luas wilayah dan zona maritim Indonesia', level: 'L2 (C3 – Menerapkan)', expLearn: 'Mengaplikasi', dimensi: 'Keterampilan Proses', indikator: 'Disajikan lebar laut teritorial dan konversi mil laut, peserta didik dapat menghitung jarak batas laut teritorial dalam kilometer.', text: 'Jarak batas luar laut teritorial dari garis pangkal Indonesia adalah ... km.', type: 'single', placeholder: 'Contoh: 22,224 km', key: '22,224 km (± 22,2 km)', accepted: ['22,224 km', '22.224 km', '22,224', '22.224', '22,2 km', '22.2 km', '22,2', '22.2', '22,22 km', '22.22 km'], score: 7 },
+      { no: 14, teks: 3, tp: 'TP 2.2', tpDesc: 'Menganalisis luas wilayah dan zona maritim Indonesia.', materi: 'Luas wilayah dan zona maritim Indonesia', level: 'L3 (C4 – Menganalisis)', expLearn: 'Mengaplikasi', dimensi: 'Keterampilan Proses', indikator: 'Disajikan kasus kapal ikan asing, peserta didik dapat menganalisis zona maritim lokasi kejadian dan status kegiatannya.', text: 'Kapal ikan asing pada teks berada di zona maritim yang disebut ... (singkatan atau nama lengkap), dan kegiatannya merupakan ... (pelanggaran/bukan pelanggaran) terhadap hak berdaulat Indonesia.', type: 'dual', labelA: 'Zona Maritim (ZEE / Lengkap)', labelB: 'pelanggaran / bukan pelanggaran', acceptedA: ['zee', 'zona ekonomi eksklusif', 'z.e.e', 'zona ekonomi ekslusif'], acceptedB: ['pelanggaran', 'melanggar', 'tindakan pelanggaran'], key: 'ZEE (Zona Ekonomi Eksklusif); pelanggaran', score: 7 },
+      { no: 15, teks: 3, tp: 'TP 2.2', tpDesc: 'Menganalisis luas wilayah dan zona maritim Indonesia.', materi: 'Luas wilayah dan zona maritim Indonesia', level: 'L3 (C4 – Menganalisis)', expLearn: 'Mengaplikasi', dimensi: 'Pengetahuan', indikator: 'Disajikan sejarah laut teritorial, peserta didik dapat menganalisis dampak Deklarasi Djuanda terhadap luas wilayah perairan Indonesia.', text: 'Dibandingkan sebelum tahun 1957, luas wilayah perairan Indonesia setelah Deklarasi Djuanda ... (bertambah/berkurang).', type: 'single', placeholder: 'bertambah / berkurang', key: 'bertambah (meluas)', accepted: ['bertambah', 'meluas', 'bertambah luas', 'bertambah (meluas)', 'semakin luas'], score: 7 }
+    ];
+
+    // Critical Thinking Assessment (HOTS): 5 MCQ + 4 Open-ended
+    const HOTS_MCQ = [
+      {
+        id: 'h1', tp: 'TP 1.1',
+        q: 'Dua kota berada pada garis bujur yang sama (126° BT), tetapi Kota X berada di 3° LS dan Kota Y berada di 45° LU. Manakah perbandingan yang paling tepat secara astronomis?',
+        opts: ['Keduanya memiliki musim yang sama tetapi waktu lokal berbeda jauh', 'Keduanya memiliki waktu lokal yang hampir sama tetapi pola musim dan suhu berbeda jauh', 'Keduanya mengalami empat musim yang identik', 'Keduanya berada di belahan bumi utara'],
+        ans: 1,
+        rationale: 'Garis bujur menentukan waktu lokal (karena bujur sama, waktu lokal sama), sedangkan garis lintang menentukan iklim dan jumlah musim (3° LS tropis 2 musim vs 45° LU sedang 4 musim).'
+      },
+      {
+        id: 'h2', tp: 'TP 1.2',
+        q: 'Posisi silang Indonesia membawa arus pelayaran internasional melintasi Selat Malaka. Dari sudut pandang ekonomi maritim, peluang strategis terbesar yang dapat dikembangkan Indonesia adalah...',
+        opts: ['Menutup seluruh pelayaran internasional agar laut tenang', 'Membangun pelabuhan hub logistik, jasa perawatan kapal, dan pengawasan keamanan maritim', 'Mengurangi jumlah pelabuhan di Sumatra dan Kepulauan Riau', 'Menghapus batas laut teritorial di Selat Malaka'],
+        ans: 1,
+        rationale: 'Tingginya lalu lintas kapal internasional merupakan peluang strategis untuk mengembangkan jasa logistik pelabuhan hub, bunkering, galangan kapal, dan pengawasan maritim.'
+      },
+      {
+        id: 'h3', tp: 'TP 1.3',
+        q: 'Mengapa pendekatan mitigasi bencana di Pulau Buru perlu memprioritaskan kesiapsiagaan gempa tektonik dan potensi tsunami dibanding erupsi gunung api?',
+        opts: ['Karena Pulau Buru memiliki lima gunung api aktif', 'Karena Pulau Buru tidak memiliki gunung api aktif namun dekat zona pertemuan lempeng tektonik di sekitar Laut Banda', 'Karena Pulau Buru terletak jauh di luar wilayah pertemuan lempeng bumi', 'Karena seluruh tanah di Pulau Buru berasal dari lava segar'],
+        ans: 1,
+        rationale: 'Secara geologis Pulau Buru non-vulkanik, tetapi posisinya dekat busur tumbukan lempeng di Laut Banda menjadikannya rawan gempa tektonik.'
+      },
+      {
+        id: 'h4', tp: 'TP 2.2',
+        q: 'Jika Indonesia tidak pernah mencetuskan Deklarasi Djuanda 1957 dan tetap memakai aturan kolonial 3 mil laut, ancaman paling serius bagi kedaulatan Indonesia adalah...',
+        opts: ['Luas daratan Indonesia akan menyusut setengahnya', 'Laut di antara pulau-pulau besar (seperti Laut Jawa dan Laut Banda) menjadi laut bebas sehingga kapal asing bebas beroperasi di jantung Nusantara', 'Indonesia tidak akan memiliki musim hujan', 'Batas darat dengan Malaysia akan hilang'],
+        ans: 1,
+        rationale: 'Dengan aturan 3 mil laut, perairan antar-pulau berstatus laut internasional (laut bebas) yang memecah keutuhan wilayah dan membahayakan kedaulatan serta keamanan nasional.'
+      },
+      {
+        id: 'h5', tp: 'TP 2.2',
+        q: 'Berdasarkan UNCLOS 1982, sebuah kapal dagang asing melintas damai pada jarak 100 mil laut dari garis pangkal Indonesia tanpa menangkap ikan. Bagaimana status hukumnya?',
+        opts: ['Melanggar kedaulatan karena dilarang melintas di ZEE', 'Diperbolehkan melintas karena di ZEE berlaku kebebasan pelayaran internasional selama tidak mengeksploitasi sumber daya alam tanpa izin', 'Harus segera ditenggelamkan karena berada di Laut Teritorial', 'Termasuk pelanggaran batas darat'],
+        ans: 1,
+        rationale: 'Di ZEE (12–200 mil laut), negara pantai memiliki hak berdaulat atas sumber daya alam (ikan, migas), sementara kapal asing tetap memiliki hak kebebasan pelayaran (navigasi) secara damai.'
+      }
+    ];
+
+    const HOTS_ESSAYS = [
+      {
+        id: 'e1',
+        type: 'Short Answer (Penjelasan Bahasa Sendiri)',
+        prompt: 'Jelaskan dengan bahasamu sendiri mengapa garis lintang memengaruhi perbedaan musim di suatu wilayah, sedangkan garis bujur memengaruhi pembagian zona waktu!',
+        modelAnswer: 'Garis lintang menentukan sudut datang sinar matahari terhadap permukaan bumi; wilayah lintang rendah (sekitar Khatulistiwa) menerima sinar matahari hampir tegak lurus sepanjang tahun sehingga bersuhu hangat dan hanya mengenal 2 musim, sedangkan lintang tinggi mengalami perubahan kemiringan sinar matahari yang drastis sehingga memiliki 4 musim. Sementara itu, garis bujur membagi lingkaran rotasi bumi 360° dalam 24 jam (15° per jam), sehingga perbedaan bujur menentukan perbedaan waktu terbitnya matahari atau zona waktu lokal.',
+        rubric: 'Skor 4: Menjelaskan mekanisme lintang (penyinaran/musim) DAN bujur (rotasi 360°/24 jam = 15°/jam) secara akurat dengan bahasa sendiri. Skor 3: Keduanya benar namun penjelasan sebab-akibat kurang mendalam. Skor 2: Hanya tepat salah satu. Skor 1: Tidak sesuai konsep.'
+      },
+      {
+        id: 'e2',
+        type: 'Case Study (Analisis Kasus Kontekstual)',
+        prompt: 'Berdasarkan Teks 2 dan Teks 3, bandingkan tantangan geografis yang dihadapi masyarakat Pulau Buru (Namrole) dengan masyarakat di lereng gunung api Pulau Jawa. Apa keuntungan sekaligus risiko geologis-maritim yang dimiliki masing-masing wilayah?',
+        modelAnswer: 'Pulau Buru (Namrole) tidak menghadapi ancaman letusan gunung api, namun berisiko tinggi mengalami gempa tektonik karena dekat zona tumbukan lempeng Laut Banda; keunggulannya berada pada potensi sumber daya laut luas di Laut Banda/ZEE. Sebaliknya, lereng gunung api di Jawa memiliki risiko erupsi dan awan panas, namun mendapat keuntungan geologis berupa tanah vulkanik yang sangat subur untuk pertanian intensif.',
+        rubric: 'Skor 4: Membandingkan keuntungan DAN risiko kedua wilayah secara seimbang dan berbasis fakta geologis-maritim. Skor 3: Membandingkan kedua wilayah namun salah satu aspek (risiko/keuntungan) kurang lengkap. Skor 2: Hanya membahas satu wilayah. Skor 1: Tidak relevan.'
+      },
+      {
+        id: 'e3',
+        type: 'Problem Solving (Menyusun Solusi Strategis)',
+        prompt: 'Perairan Laut Banda sangat luas dan sering menjadi sasaran penangkapan ikan ilegal (illegal fishing) oleh kapal asing di zona ZEE hingga 200 mil laut. Rancanglah minimal 2 solusi konkret yang memadukan teknologi modern dan peran nelayan lokal Namrole untuk mencegah pelanggaran tersebut!',
+        modelAnswer: '1) Memadukan pengawasan berbasis satelit (Vessel Monitoring System / AIS & citra radar) oleh aparat maritim untuk mendeteksi kapal asing tak berizin di rentang 12–200 mil laut. 2) Membentuk kelompok masyarakat pengawas (Pokmaswas) nelayan Namrole yang dibekali aplikasi pelaporan koordinat GPS cepat agar temuan di laut segera diteruskan ke patroli KKP/TNI AL.',
+        rubric: 'Skor 4: Minimal 2 solusi konkret, realistis, memadukan teknologi pengawasan modern dan partisipasi nelayan lokal. Skor 3: 2 solusi baik namun salah satu belum mengintegrasikan teknologi/nelayan. Skor 2: Hanya 1 solusi umum. Skor 1: Solusi tidak operasional.'
+      },
+      {
+        id: 'e4',
+        type: 'Critical Thinking (Argumentasi Berbasis Bukti)',
+        prompt: 'Indonesia memiliki 63% wilayah perairan dan berada di posisi silang perdagangan dunia. Namun, mengapa potensi maritim Indonesia sering dinilai belum optimal dibandingkan negara maritim lain? Berikan argumentasi kritis berbasis fakta wilayah kepulauan dan simpulkan langkah prioritas yang harus diambil!',
+        modelAnswer: 'Meskipun memiliki 63% perairan dan posisi silang strategis, kondisi lebih dari 17.000 pulau menghadirkan tantangan konektivitas (biaya logistik antarpulau tinggi), keterbatasan armada pengawasan ZEE terhadap illegal fishing, serta ketimpangan fasilitas pelabuhan dan rantai dingin (cold storage) antara Indonesia barat dan timur seperti Maluku. Kesimpulannya, prioritas utama Indonesia adalah memperkuat infrastruktur pelabuhan dan logistik tol laut di kawasan timur, hilirisasi perikanan lokal, serta penegakan hukum laut berbasis teknologi.',
+        rubric: 'Skor 4: Argumen kritis berbasis data (63% perairan, >17.000 pulau, posisi silang), menganalisis kendala nyata, dan menarik kesimpulan prioritas yang tajam. Skor 3: Argumen cukup kuat namun kurang dukungan data teks. Skor 2: Argumen masih deskriptif/umum. Skor 1: Pendapat singkat tanpa bukti.'
+      }
+    ];
+
+    // =========================================================================
+    // SECURITY: TEACHER PORTAL PASSWORD (ENCODED +7 OFFSET, NO PLAIN TEXT IN UI)
+    // =========================================================================
+    const DEFAULT_KEY_ENC = [78, 76, 86, 95, 80, 64, 73, 92, 89, 92];
+
+    function encodeKey(str) {
+      return Array.from(str.trim().toUpperCase()).map(ch => ch.charCodeAt(0) + 7);
+    }
+
+    function verifyTeacherKey(inputStr) {
+      const candidate = encodeKey(inputStr);
+      let target = DEFAULT_KEY_ENC;
+      try {
+        const custom = localStorage.getItem('geoXI9buru_custom_key');
+        if (custom) {
+          const parsed = JSON.parse(custom);
+          if (Array.isArray(parsed) && parsed.length >= 4) target = parsed;
+        }
+      } catch (e) {}
+      if (candidate.length !== target.length) return false;
+      for (let i = 0; i < target.length; i++) {
+        if (candidate[i] !== target[i]) return false;
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // APP STATE & PERSISTENCE
+    // =========================================================================
+    const state = {
+      completedModules: [],
+      mapSolved: [],
+      numeracyDone: false,
+      matchingDone: false,
+      game1Best: null,
+      game2Best: null,
+      akmSubmitted: false,
+      akmAnswers: {},
+      akmScore: null,
+      akmCorrectCount: 0,
+      akmTpStats: null,
+      hotsMcqAnswers: {},
+      hotsMcqScore: null,
+      hotsEssays: {},
+      reflection: { r1: '', r2: '', r3: '', confidence: 0 },
+      student: { name: '', cls: '', absen: '' },
+      teacherUnlocked: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('geoExploreXI_state_v1');
+        if (saved) {
+          Object.assign(state, JSON.parse(saved));
+          state.teacherUnlocked = false;
+        }
+      } catch (e) {}
+    }
+
+    function persistState() {
+      try {
+        const toSave = { ...state, teacherUnlocked: false };
+        localStorage.setItem('geoExploreXI_state_v1', JSON.stringify(toSave));
+      } catch (e) {}
+      updateGlobalProgress();
+    }
+
+    // =========================================================================
+    // NAVIGATION & GLOBAL PROGRESS
+    // =========================================================================
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('mobileOverlay');
+      const closed = sb.classList.contains('-translate-x-full');
+      sb.classList.toggle('-translate-x-full', !closed);
+      ov.classList.toggle('hidden', !closed);
+    }
+
+    function navigate(viewName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const el = document.getElementById('view-' + viewName);
+      if (el) el.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewName);
+      });
+
+      if (viewName === 'evaluasi') renderEvaluation();
+      if (viewName === 'guru') renderTeacherViewState();
+
+      const sb = document.getElementById('sidebar');
+      if (!sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        toggleMobileSidebar();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModule(num) {
+      navigate('materi');
+      switchModule(num);
+    }
+
+    function updateGlobalProgress() {
+      let done = state.completedModules.length;
+      if (state.mapSolved.length === 5) done++;
+      if (state.numeracyDone) done++;
+      if (state.matchingDone) done++;
+      if (state.game1Best !== null) done++;
+      if (state.game2Best !== null) done++;
+      if (state.akmSubmitted) done++;
+      if ((state.reflection.r1 || '').trim().length > 3) done++;
+
+      const pct = Math.min(100, Math.round((done / 10) * 100));
+      document.getElementById('sidebarProgressText').textContent = pct + '%';
+      document.getElementById('sidebarProgressBar').style.width = pct + '%';
+
+      document.getElementById('statModules').textContent = `${state.completedModules.length} / 3`;
+      const actCount = (state.mapSolved.length === 5 ? 1 : 0) + (state.numeracyDone ? 1 : 0) + (state.matchingDone ? 1 : 0) + (state.game1Best !== null ? 1 : 0) + (state.game2Best !== null ? 1 : 0);
+      document.getElementById('statActivities').textContent = `${actCount} / 5`;
+      document.getElementById('statAkmScore').textContent = state.akmScore !== null ? state.akmScore : '—';
+      document.getElementById('statHotsScore').textContent = state.hotsMcqScore !== null ? state.hotsMcqScore + '%' : '—';
+
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById('btnComplete' + n);
+        if (!btn) return;
+        if (state.completedModules.includes(n)) {
+          btn.textContent = `✅ Modul ${n} Selesai`;
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-sm transition';
+        } else {
+          btn.textContent = `✓ Tandai Modul ${n} Selesai`;
+          btn.className = 'px-4 py-2 rounded-xl text-xs font-bold border border-ocean-600 text-ocean-700 hover:bg-ocean-50 transition';
+        }
+      });
+    }
+
+    // =========================================================================
+    // MATERI & SIMULATOR INTERAKTIF
+    // =========================================================================
+    function switchModule(num) {
+      document.querySelectorAll('.module-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById('module-' + num).classList.remove('hidden');
+      document.querySelectorAll('.mod-tab').forEach((btn, idx) => {
+        btn.className = (idx + 1 === num)
+          ? 'mod-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white shadow-sm'
+          : 'mod-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+      });
+    }
+
+    function toggleModuleComplete(num) {
+      if (state.completedModules.includes(num)) {
+        state.completedModules = state.completedModules.filter(m => m !== num);
+      } else {
+        state.completedModules.push(num);
+      }
+      persistState();
+    }
+
+    function formatHour(h) {
+      const normalized = ((h % 24) + 24) % 24;
+      return normalized.toString().padStart(2, '0') + ':00';
+    }
+
+    function updateTimeSim(witHour) {
+      const h = parseInt(witHour, 10);
+      document.getElementById('simWitLabel').textContent = formatHour(h) + ' WIT';
+      document.getElementById('simWitOut').textContent = formatHour(h);
+      document.getElementById('simWitaOut').textContent = formatHour(h - 1);
+      document.getElementById('simWibOut').textContent = formatHour(h - 2);
+    }
+
+    function calcLonDiff() {
+      const a = parseFloat(document.getElementById('lonA').value) || 0;
+      const b = parseFloat(document.getElementById('lonB').value) || 0;
+      const deg = Math.abs(b - a);
+      const totalMin = Math.round(deg * 4);
+      const hrs = Math.floor(totalMin / 60);
+      const mins = totalMin % 60;
+      document.getElementById('lonDiffOut').textContent = `${deg}° → ${totalMin} mnt → ${hrs} jam ${mins} menit`;
+    }
+
+    function showPlate(key) {
+      const p = PLATES_DATA[key];
+      document.getElementById('plateDetailBox').innerHTML = `
+        <div class="font-bold text-rose-300">${p.title}</div>
+        <p class="mt-1 text-slate-200">${p.desc}</p>
+      `;
+    }
+
+    function toggleDjuanda(mode) {
+      const box = document.getElementById('djuandaBox');
+      const bBefore = document.getElementById('djBeforeBtn');
+      const bAfter = document.getElementById('djAfterBtn');
+      if (mode === 'before') {
+        bBefore.className = 'px-2.5 py-1 bg-indigo-600 text-white';
+        bAfter.className = 'px-2.5 py-1 bg-white text-indigo-700';
+        box.innerHTML = '<strong>Sebelum Tahun 1957 (Ordonansi 1939):</strong> Lebar laut teritorial hanya <strong>3 mil laut</strong> diukur dari pantai tiap pulau. Akibatnya, laut di antara pulau-pulau besar Indonesia dianggap sebagai <strong>laut bebas (internasional)</strong> yang memisahkan wilayah RI.';
+      } else {
+        bBefore.className = 'px-2.5 py-1 bg-white text-indigo-700';
+        bAfter.className = 'px-2.5 py-1 bg-indigo-600 text-white';
+        box.innerHTML = '<strong>Sesudah Deklarasi Djuanda (13 Des 1957):</strong> Indonesia menarik <strong>garis pangkal lurus</strong> menghubungkan titik terluar pulau-pulau. Laut di antara pulau menjadi perairan kedaulatan RI, sehingga luas wilayah perairan Indonesia <strong>bertambah (meluas)</strong> secara drastis dan menyatukan Nusantara!';
+      }
+    }
+
+    function updateMaritimeRadar(miles) {
+      const m = parseFloat(miles);
+      const km = (m * 1.852).toFixed(3).replace('.', ',');
+      const kmShort = (m * 1.852).toFixed(1).replace('.', ',');
+      document.getElementById('radarDistLabel').textContent = `${m} mil laut (${kmShort} km)`;
+      document.getElementById('radarKm').textContent = `${m} × 1,852 = ${km} km`;
+
+      const zName = document.getElementById('radarZoneName');
+      const zStat = document.getElementById('radarStatus');
+      const zExp = document.getElementById('radarExplanation');
+
+      if (m <= 12) {
+        zName.textContent = 'Laut Teritorial (0–12 mil laut)';
+        zName.className = 'text-sm font-extrabold text-emerald-300 mt-1';
+        zStat.textContent = 'PELANGGARAN KEDAULATAN PENUH';
+        zStat.className = 'text-sm font-extrabold text-rose-400 mt-1';
+        zExp.className = 'p-3.5 rounded-xl bg-rose-500/20 border border-rose-400/35 text-xs text-rose-100 leading-relaxed';
+        zExp.innerHTML = `Jarak ${m} mil laut (${km} km) berada di dalam <strong>Laut Teritorial</strong> (batas maksimal 12 mil laut = <strong>22,224 km</strong>). Indonesia memegang kedaulatan penuh atas air, dasar laut, dan ruang udaranya.`;
+      } else if (m <= 200) {
+        zName.textContent = 'ZEE (Zona Ekonomi Eksklusif, 12–200 mil)';
+        zName.className = 'text-sm font-extrabold text-amber-300 mt-1';
+        zStat.textContent = 'PELANGGARAN HAK BERDAULAT';
+        zStat.className = 'text-sm font-extrabold text-rose-400 mt-1';
+        zExp.className = 'p-3.5 rounded-xl bg-rose-500/20 border border-rose-400/35 text-xs text-rose-100 leading-relaxed';
+        zExp.innerHTML = `Pada jarak ${m} mil laut (${km} km), kapal berada di <strong>ZEE Indonesia</strong>. Sesuai UNCLOS 1982, kapal asing dilarang menangkap ikan tanpa izin karena melanggar hak berdaulat RI atas sumber daya alam laut.`;
+      } else {
+        zName.textContent = 'Laut Lepas / Perairan Internasional (>200 mil)';
+        zName.className = 'text-sm font-extrabold text-sky-300 mt-1';
+        zStat.textContent = 'DI LUAR ZEE INDONESIA';
+        zStat.className = 'text-sm font-extrabold text-sky-300 mt-1';
+        zExp.className = 'p-3.5 rounded-xl bg-sky-500/20 border border-sky-400/35 text-xs text-sky-100 leading-relaxed';
+        zExp.innerHTML = `Jarak ${m} mil laut telah melewati batas luar ZEE (200 mil laut = 370,4 km) sehingga memasuki perairan internasional yang tunduk pada aturan konvensi perikanan global.`;
+      }
+    }
+
+    function renderGlossary(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = GLOSSARY_DATA.filter(g => g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q));
+      const grid = document.getElementById('glossaryGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-sm text-slate-400 py-8">Istilah tidak ditemukan.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map(g => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-ocean-400 transition">
+          <div class="font-extrabold text-ocean-800 text-sm">${g.term}</div>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${g.def}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // AKTIVITAS INTERAKTIF
+    // =========================================================================
+    function switchActivity(num) {
+      document.querySelectorAll('.act-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById('activity-' + num).classList.remove('hidden');
+      document.querySelectorAll('.act-tab').forEach((btn, idx) => {
+        btn.className = (idx + 1 === num)
+          ? 'act-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white'
+          : 'act-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200';
+      });
+    }
+
+    function openMapPin(idx) {
+      const spot = MAP_PINS[idx];
+      document.getElementById('mapPinPanel').innerHTML = `
+        <div class="space-y-3 fade-in">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Titik Strategis ${idx + 1}</span>
+          <h4 class="font-extrabold text-slate-900 text-base">${spot.title}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed bg-white p-3 rounded-xl border border-slate-200">${spot.context}</p>
+          <div class="font-bold text-xs text-slate-800">${spot.question}</div>
+          <div class="space-y-2">
+            ${spot.options.map((opt, i) => `
+              <button onclick="answerMapPin(${idx}, ${i})" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-ocean-600 hover:bg-ocean-50 text-xs font-semibold transition">${opt}</button>
+            `).join('')}
+          </div>
+          <div id="mapPinFb" class="hidden p-3 rounded-xl text-xs"></div>
+        </div>
+      `;
+    }
+
+    function answerMapPin(idx, choice) {
+      const spot = MAP_PINS[idx];
+      const fb = document.getElementById('mapPinFb');
+      fb.classList.remove('hidden');
+      if (choice === spot.correct) {
+        fb.className = 'p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 font-medium';
+        fb.textContent = '✅ ' + spot.explanation;
+        if (!state.mapSolved.includes(idx)) {
+          state.mapSolved.push(idx);
+          persistState();
+        }
+        updateMapPins();
+      } else {
+        fb.className = 'p-3 rounded-xl text-xs bg-rose-50 border border-rose-200 text-rose-800 font-medium';
+        fb.textContent = '❌ Belum tepat. Periksa kembali petunjuk lokasi pada teks, lalu coba lagi!';
+      }
+    }
+
+    function updateMapPins() {
+      document.getElementById('mapProgressBadge').textContent = `${state.mapSolved.length} / 5 Lokasi`;
+      [0, 1, 2, 3, 4].forEach(i => {
+        const pin = document.getElementById('pin-' + i);
+        if (pin) pin.setAttribute('fill', state.mapSolved.includes(i) ? '#10b981' : '#f59e0b');
+      });
+    }
+
+    // Aktivitas 2: Numeracy Lab
+    function checkNumeracyLab() {
+      const checks = [
+        { id: 1, ok: ['08.00', '08:00', '8.00', '8:00', '8', '08'], exp: 'WIT (135° BT) − WIB (105° BT) = 2 jam → 10.00 − 2 jam = 08.00 WIB.' },
+        { id: 2, ok: ['2', '2 jam'], exp: '(130° − 100°) = 30° × 4 menit = 120 menit = 2 jam.' },
+        { id: 3, ok: ['370,4', '370.4', '370,40', '370.40'], exp: '200 mil laut × 1,852 km = 370,4 km.' },
+        { id: 4, ok: ['37', '37%'], exp: '100% − 63% = 37% luas daratan.' }
+      ];
+      let score = 0;
+      checks.forEach(c => {
+        const val = (document.getElementById('num-in-' + c.id).value || '').trim().toLowerCase();
+        const card = document.getElementById('num-card-' + c.id);
+        const fb = document.getElementById('num-fb-' + c.id);
+        fb.classList.remove('hidden');
+        if (c.ok.includes(val)) {
+          score++;
+          card.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-2';
+          fb.className = 'text-xs font-semibold text-emerald-800';
+          fb.textContent = '✅ Benar! ' + c.exp;
+        } else {
+          card.className = 'p-4 rounded-2xl bg-rose-50 border border-rose-300 space-y-2';
+          fb.className = 'text-xs font-semibold text-rose-700';
+          fb.textContent = '❌ Belum tepat. Petunjuk: ' + c.exp;
+        }
+      });
+
+      const sum = document.getElementById('numeracySummary');
+      sum.classList.remove('hidden');
+      if (score === 4) {
+        sum.className = 'p-4 rounded-2xl text-sm font-bold bg-emerald-100 text-emerald-900';
+        sum.textContent = '🎉 Sempurna! Semua 4 soal hitungan numerasi geografis berhasil kamu selesaikan!';
+        state.numeracyDone = true;
+        persistState();
+      } else {
+        sum.className = 'p-4 rounded-2xl text-sm font-bold bg-amber-100 text-amber-900';
+        sum.textContent = `Benar ${score} dari 4 soal. Perbaiki kotak merah lalu periksa ulang!`;
+      }
+    }
+
+    function resetNumeracyLab() {
+      [1, 2, 3, 4].forEach(i => {
+        document.getElementById('num-in-' + i).value = '';
+        document.getElementById('num-card-' + i).className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2';
+        document.getElementById('num-fb-' + i).classList.add('hidden');
+      });
+      document.getElementById('numeracySummary').classList.add('hidden');
+    }
+
+    // Aktivitas 3: Matching
+    let matchSelectedLeft = null;
+    let matchedIds = [];
+
+    function initMatching() {
+      matchSelectedLeft = null;
+      matchedIds = [];
+      document.getElementById('matchCounter').textContent = 'Cocok: 0 / 6';
+      document.getElementById('matchFeedback').textContent = '';
+
+      const leftArr = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+      const rightArr = [...MATCH_PAIRS].sort(() => Math.random() - 0.5);
+
+      document.getElementById('matchLeft').innerHTML = leftArr.map(p => `
+        <button id="ml-${p.id}" onclick="pickLeft('${p.id}')" class="w-full text-left p-3.5 rounded-xl border border-slate-300 bg-white hover:border-ocean-500 text-xs font-bold text-slate-800 transition">${p.left}</button>
+      `).join('');
+
+      document.getElementById('matchRight').innerHTML = rightArr.map(p => `
+        <button id="mr-${p.id}" onclick="pickRight('${p.id}')" class="w-full text-left p-3.5 rounded-xl border border-slate-300 bg-slate-50 hover:border-amber-500 text-xs font-medium text-slate-700 transition">${p.right}</button>
+      `).join('');
+    }
+
+    function pickLeft(id) {
+      if (matchedIds.includes(id)) return;
+      matchSelectedLeft = id;
+      MATCH_PAIRS.forEach(p => {
+        const el = document.getElementById('ml-' + p.id);
+        if (!el || matchedIds.includes(p.id)) return;
+        el.className = (p.id === id)
+          ? 'w-full text-left p-3.5 rounded-xl border-2 border-ocean-600 bg-ocean-50 text-xs font-extrabold text-ocean-900 transition'
+          : 'w-full text-left p-3.5 rounded-xl border border-slate-300 bg-white hover:border-ocean-500 text-xs font-bold text-slate-800 transition';
+      });
+    }
+
+    function pickRight(id) {
+      if (matchedIds.includes(id) || !matchSelectedLeft) return;
+      const fb = document.getElementById('matchFeedback');
+      if (matchSelectedLeft === id) {
+        matchedIds.push(id);
+        document.getElementById('ml-' + id).className = 'w-full text-left p-3.5 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-bold text-emerald-800 opacity-85';
+        document.getElementById('mr-' + id).className = 'w-full text-left p-3.5 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-semibold text-emerald-800 opacity-85';
+        matchSelectedLeft = null;
+        document.getElementById('matchCounter').textContent = `Cocok: ${matchedIds.length} / ${MATCH_PAIRS.length}`;
+        fb.className = 'text-xs font-bold text-center text-emerald-700';
+        fb.textContent = matchedIds.length === MATCH_PAIRS.length ? '🎉 Hebat! Semua pasangan konsep strategis sudah cocok!' : '✅ Cocok!';
+        if (matchedIds.length === MATCH_PAIRS.length) {
+          state.matchingDone = true;
+          persistState();
+        }
+      } else {
+        fb.className = 'text-xs font-bold text-center text-rose-600';
+        fb.textContent = '❌ Belum cocok, coba pilih pasangan lain!';
+      }
+    }
+
+    // =========================================================================
+    // PERMAINAN EDUKATIF (GAME 1 & GAME 2)
+    // =========================================================================
+    function switchGame(num) {
+      document.querySelectorAll('.game-pane').forEach(p => p.classList.add('hidden'));
+      document.getElementById('game-' + num).classList.remove('hidden');
+      document.querySelectorAll('.game-tab').forEach((btn, idx) => {
+        btn.className = (idx + 1 === num)
+          ? 'game-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white'
+          : 'game-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200';
+      });
+    }
+
+    let g1Idx = 0, g1Score = 0, g1Lives = 3, g1Streak = 0, g1Locked = false;
+
+    function startGame1() {
+      g1Idx = 0; g1Score = 0; g1Lives = 3; g1Streak = 0; g1Locked = false;
+      document.getElementById('g1Start').classList.add('hidden');
+      document.getElementById('g1End').classList.add('hidden');
+      document.getElementById('g1Play').classList.remove('hidden');
+      renderGame1Q();
+    }
+
+    function renderGame1Q() {
+      const q = GAME1_QUESTIONS[g1Idx];
+      g1Locked = false;
+      document.getElementById('g1LevelBadge').textContent = `Level ${q.level} • ${q.level === 1 ? 'Astronomis' : q.level === 2 ? 'Geografis & Geologis' : 'Kedaulatan Maritim'}`;
+      document.getElementById('g1Progress').textContent = `Soal ${g1Idx + 1} / ${GAME1_QUESTIONS.length}`;
+      document.getElementById('g1Lives').textContent = '❤️'.repeat(g1Lives) + '🖤'.repeat(3 - g1Lives);
+      document.getElementById('g1Score').textContent = g1Score;
+      document.getElementById('g1QuestionText').textContent = q.q;
+      document.getElementById('g1Feedback').classList.add('hidden');
+      document.getElementById('g1NextBtn').classList.add('hidden');
+
+      document.getElementById('g1Options').innerHTML = q.opts.map((o, i) => `
+        <button id="g1opt-${i}" onclick="answerGame1(${i})" class="p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:border-ocean-600 hover:bg-ocean-50 text-left text-sm font-semibold text-slate-800 transition">
+          <span class="inline-block w-6 h-6 rounded-lg bg-white border border-slate-200 text-center text-xs leading-6 mr-2 font-bold">${String.fromCharCode(65 + i)}</span>${o}
+        </button>
+      `).join('');
+    }
+
+    function answerGame1(choice) {
+      if (g1Locked) return;
+      g1Locked = true;
+      const q = GAME1_QUESTIONS[g1Idx];
+      const fb = document.getElementById('g1Feedback');
+      fb.classList.remove('hidden');
+
+      if (choice === q.ans) {
+        g1Streak++;
+        const pts = (q.level * 10) + (g1Streak > 1 ? 5 : 0);
+        g1Score += pts;
+        document.getElementById('g1opt-' + choice).className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left text-sm font-bold text-emerald-900';
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>✅ Tepat (+${pts} poin${g1Streak > 1 ? ', Bonus Streak!' : ''})!</strong> ${q.exp}`;
+      } else {
+        g1Streak = 0;
+        g1Lives--;
+        document.getElementById('g1opt-' + choice).className = 'p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-left text-sm font-bold text-rose-900';
+        document.getElementById('g1opt-' + q.ans).className = 'p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-left text-sm font-bold text-emerald-900';
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<strong>❌ Kurang tepat!</strong> ${q.exp}`;
+      }
+
+      document.getElementById('g1Lives').textContent = '❤️'.repeat(Math.max(0, g1Lives)) + '🖤'.repeat(3 - Math.max(0, g1Lives));
+      document.getElementById('g1Score').textContent = g1Score;
+      document.getElementById('g1NextBtn').classList.remove('hidden');
+    }
+
+    function nextGame1() {
+      g1Idx++;
+      if (g1Lives <= 0 || g1Idx >= GAME1_QUESTIONS.length) {
+        document.getElementById('g1Play').classList.add('hidden');
+        document.getElementById('g1End').classList.remove('hidden');
+        document.getElementById('g1FinalScore').textContent = g1Score;
+        const win = g1Lives > 0;
+        document.getElementById('g1Medal').textContent = win ? (g1Score >= 160 ? '🏆' : '🥇') : '🧭';
+        document.getElementById('g1EndTitle').textContent = win ? 'Navigator Nusantara Andal!' : 'Nyawa Habis — Ayo Berlayar Lagi!';
+        document.getElementById('g1EndSummary').textContent = win
+          ? 'Kamu berhasil menaklukkan seluruh 3 level tantangan Geografi Kelas XI.'
+          : 'Tinjau kembali Modul 1–3 dan coba lagi untuk meraih skor maksimal.';
+        if (state.game1Best === null || g1Score > state.game1Best) {
+          state.game1Best = g1Score;
+          persistState();
+        }
+      } else {
+        renderGame1Q();
+      }
+    }
+
+    let g2Idx = 0, g2Score = 0, g2Locked = false;
+
+    function startGame2() {
+      g2Idx = 0; g2Score = 0; g2Locked = false;
+      document.getElementById('g2Start').classList.add('hidden');
+      document.getElementById('g2End').classList.add('hidden');
+      document.getElementById('g2Play').classList.remove('hidden');
+      renderGame2M();
+    }
+
+    function renderGame2M() {
+      const m = GAME2_MISSIONS[g2Idx];
+      g2Locked = false;
+      document.getElementById('g2MissionBadge').textContent = `Misi ${g2Idx + 1} / ${GAME2_MISSIONS.length}`;
+      document.getElementById('g2Score').textContent = g2Score;
+      document.getElementById('g2Scenario').innerHTML = `<div class="font-extrabold text-slate-900 mb-1.5">${m.title}</div><p>${m.scenario}</p>`;
+      document.getElementById('g2Feedback').classList.add('hidden');
+      document.getElementById('g2NextBtn').classList.add('hidden');
+
+      document.getElementById('g2Choices').innerHTML = m.choices.map((c, i) => `
+        <button id="g2c-${i}" onclick="answerGame2(${i})" class="w-full text-left p-4 rounded-2xl border border-slate-200 bg-white hover:border-teal-600 hover:bg-teal-50/40 text-xs sm:text-sm font-semibold text-slate-800 transition">
+          ${c.text}
+        </button>
+      `).join('');
+    }
+
+    function answerGame2(idx) {
+      if (g2Locked) return;
+      g2Locked = true;
+      const c = GAME2_MISSIONS[g2Idx].choices[idx];
+      g2Score += c.pts;
+      document.getElementById('g2Score').textContent = g2Score;
+      const btn = document.getElementById('g2c-' + idx);
+      const fb = document.getElementById('g2Feedback');
+      fb.classList.remove('hidden');
+
+      if (c.ok) {
+        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-900';
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<strong>✅ Keputusan Strategis Tepat (+${c.pts} poin)!</strong> ${c.fb}`;
+      } else {
+        btn.className = 'w-full text-left p-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-xs sm:text-sm font-bold text-amber-900';
+        fb.className = 'p-4 rounded-2xl text-xs sm:text-sm bg-amber-50 border border-amber-200 text-amber-900';
+        fb.innerHTML = `<strong>💡 Evaluasi (+${c.pts} poin):</strong> ${c.fb}`;
+      }
+      document.getElementById('g2NextBtn').classList.remove('hidden');
+    }
+
+    function nextGame2() {
+      g2Idx++;
+      if (g2Idx >= GAME2_MISSIONS.length) {
+        document.getElementById('g2Play').classList.add('hidden');
+        document.getElementById('g2End').classList.remove('hidden');
+        document.getElementById('g2FinalScore').textContent = `${g2Score} / 100`;
+        document.getElementById('g2Rank').textContent = g2Score >= 80 ? 'Gelar: Laksamana Maritim Teladan!' : 'Gelar: Perwira Patroli Muda';
+        document.getElementById('g2Summary').textContent = g2Score >= 80
+          ? 'Ketepatan analisis hukum laut, zona waktu, dan mitigasi geologismu sangat membanggakan!'
+          : 'Cukup baik! Ulangi misi patroli untuk menyempurnakan strategi geografismu.';
+        if (state.game2Best === null || g2Score > state.game2Best) {
+          state.game2Best = g2Score;
+          persistState();
+        }
+      } else {
+        renderGame2M();
+      }
+    }
+
+    // =========================================================================
+    // ASESMEN AKM (15 SOAL RESMI) & CRITICAL THINKING (HOTS)
+    // =========================================================================
+    function switchAssessTab(tab) {
+      document.getElementById('assess-akm').classList.toggle('hidden', tab !== 'akm');
+      document.getElementById('assess-hots').classList.toggle('hidden', tab !== 'hots');
+      document.getElementById('asTabAkm').className = tab === 'akm'
+        ? 'as-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white'
+        : 'as-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200';
+      document.getElementById('asTabHots').className = tab === 'hots'
+        ? 'as-tab px-4 py-2 rounded-xl text-xs font-bold bg-ocean-700 text-white'
+        : 'as-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200';
+    }
+
+    let akmSecondsLeft = 90 * 60;
+    let akmTimerInt = null;
+
+    function toggleAkmTimer() {
+      const btn = document.getElementById('btnTimerToggle');
+      if (akmTimerInt) {
+        clearInterval(akmTimerInt);
+        akmTimerInt = null;
+        btn.textContent = 'Lanjut';
+      } else {
+        btn.textContent = 'Jeda';
+        akmTimerInt = setInterval(() => {
+          if (akmSecondsLeft <= 0) {
+            clearInterval(akmTimerInt);
+            akmTimerInt = null;
+            submitAkm();
+            return;
+          }
+          akmSecondsLeft--;
+          const m = Math.floor(akmSecondsLeft / 60).toString().padStart(2, '0');
+          const s = (akmSecondsLeft % 60).toString().padStart(2, '0');
+          document.getElementById('akmTimerDisplay').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    }
+
+    function saveStudentMeta() {
+      state.student.name = document.getElementById('studentName').value;
+      state.student.cls = document.getElementById('studentClass').value;
+      state.student.absen = document.getElementById('studentAbsen').value;
+      persistState();
+    }
+
+    function escAttr(str) {
+      return (str || '').replace(/"/g, '&quot;');
+    }
+
+    function renderAkmForm() {
+      const container = document.getElementById('akmQuestionsContainer');
+      container.innerHTML = AKM_TEXTS.map(t => {
+        const qs = AKM_QUESTIONS.filter(q => q.teks === t.id);
+        return `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+            <div class="p-5 rounded-2xl bg-sky-50/70 border border-sky-200">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-extrabold text-ocean-900 text-base">${t.title}</h4>
+                <span class="px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-800 text-[11px] font-bold">${t.range}</span>
+              </div>
+              <div class="wacana-text text-xs sm:text-sm text-slate-700 space-y-2.5">
+                ${t.paragraphs.map(p => `<p>${p}</p>`).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${qs.map(q => {
+                let inputsHtml = '';
+                if (q.type === 'dual') {
+                  const valObj = (typeof state.akmAnswers[q.no] === 'object' && state.akmAnswers[q.no]) ? state.akmAnswers[q.no] : { a: '', b: '' };
+                  inputsHtml = `
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pl-8">
+                      <input id="akm-in-${q.no}-a" type="text" value="${escAttr(valObj.a)}" oninput="setDualAkm(${q.no}, 'a', this.value)" placeholder="${q.labelA}" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" />
+                      <span class="text-xs font-bold text-slate-400 text-center">dan</span>
+                      <input id="akm-in-${q.no}-b" type="text" value="${escAttr(valObj.b)}" oninput="setDualAkm(${q.no}, 'b', this.value)" placeholder="${q.labelB}" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" />
+                      <span id="akm-mark-${q.no}" class="text-sm font-bold w-6 text-center"></span>
+                    </div>
+                  `;
+                } else {
+                  const valStr = typeof state.akmAnswers[q.no] === 'string' ? state.akmAnswers[q.no] : '';
+                  inputsHtml = `
+                    <div class="flex items-center gap-2 pl-8">
+                      <input id="akm-in-${q.no}" type="text" value="${escAttr(valStr)}" oninput="state.akmAnswers[${q.no}] = this.value; persistState();" placeholder="${q.placeholder}" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none" />
+                      <span id="akm-mark-${q.no}" class="text-sm font-bold w-6 text-center"></span>
+                    </div>
+                  `;
+                }
+
+                return `
+                  <div id="akm-q-card-${q.no}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="text-sm text-slate-800 leading-relaxed">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ocean-700 text-white text-xs font-extrabold mr-2">${q.no}</span>
+                        ${q.text}
+                      </div>
+                      <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Bobot ${q.score}</span>
+                    </div>
+                    ${inputsHtml}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setDualAkm(no, part, value) {
+      if (typeof state.akmAnswers[no] !== 'object' || !state.akmAnswers[no]) {
+        state.akmAnswers[no] = { a: '', b: '' };
+      }
+      state.akmAnswers[no][part] = value;
+      persistState();
+    }
+
+    function normalizeAns(str) {
+      return (str || '').toLowerCase().trim().replace(/[;!?()]/g, '').replace(/\s+/g, ' ');
+    }
+
+    function submitAkm() {
+      let totalScore = 0;
+      let correctCount = 0;
+      const tpStats = {
+        'TP 1.1': { earned: 0, max: 0, ok: 0, total: 0 },
+        'TP 1.2': { earned: 0, max: 0, ok: 0, total: 0 },
+        'TP 1.3': { earned: 0, max: 0, ok: 0, total: 0 },
+        'TP 2.1': { earned: 0, max: 0, ok: 0, total: 0 },
+        'TP 2.2': { earned: 0, max: 0, ok: 0, total: 0 }
+      };
+
+      AKM_QUESTIONS.forEach(q => {
+        let isCorrect = false;
+        if (q.type === 'dual') {
+          const aVal = normalizeAns(document.getElementById(`akm-in-${q.no}-a`)?.value);
+          const bVal = normalizeAns(document.getElementById(`akm-in-${q.no}-b`)?.value);
+          const okA = q.acceptedA.some(acc => normalizeAns(acc) === aVal);
+          const okB = q.acceptedB.some(acc => normalizeAns(acc) === bVal);
+          isCorrect = okA && okB;
+        } else {
+          const val = normalizeAns(document.getElementById(`akm-in-${q.no}`)?.value);
+          isCorrect = q.accepted.some(acc => normalizeAns(acc) === val);
+        }
+
+        tpStats[q.tp].max += q.score;
+        tpStats[q.tp].total += 1;
+
+        const card = document.getElementById('akm-q-card-' + q.no);
+        const mark = document.getElementById('akm-mark-' + q.no);
+
+        if (isCorrect) {
+          totalScore += q.score;
+          correctCount++;
+          tpStats[q.tp].earned += q.score;
+          tpStats[q.tp].ok += 1;
+          if (card) card.className = 'p-4 rounded-2xl bg-emerald-50/70 border border-emerald-300 space-y-2.5';
+          if (mark) mark.textContent = '✅';
+        } else {
+          if (card) card.className = 'p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-2.5';
+          if (mark) mark.textContent = '❌';
+        }
+      });
+
+      state.akmSubmitted = true;
+      state.akmScore = totalScore;
+      state.akmCorrectCount = correctCount;
+      state.akmTpStats = tpStats;
+      persistState();
+
+      // Show score summary ONLY — never reveal answer keys to students
+      const box = document.getElementById('akmResultBox');
+      box.classList.remove('hidden');
+      const pct = Math.round((correctCount / 15) * 100);
+      document.getElementById('akmResultHeadline').textContent = `Nilai Kamu: ${totalScore} / 100`;
+      document.getElementById('akmResultSub').textContent = `Benar ${correctCount} dari 15 soal (${pct}%). Kisi-kisi & kunci jawaban tetap terkunci di Portal Guru untuk menjaga kerahasiaan ujian.`;
+
+      document.getElementById('akmPerTpSummary').innerHTML = Object.entries(tpStats).map(([tp, st]) => {
+        const p = Math.round((st.earned / st.max) * 100);
+        return `
+          <div class="p-3 rounded-2xl bg-white/10 border border-white/15">
+            <div class="text-[11px] font-bold text-cyan-200">${tp}</div>
+            <div class="text-base font-extrabold mt-0.5">${p}% <span class="text-[11px] font-normal text-sky-100">(${st.ok}/${st.total})</span></div>
+          </div>
+        `;
+      }).join('');
+
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetAkmAnswers() {
+      state.akmAnswers = {};
+      state.akmSubmitted = false;
+      state.akmScore = null;
+      state.akmTpStats = null;
+      persistState();
+      renderAkmForm();
+      document.getElementById('akmResultBox').classList.add('hidden');
+    }
+
+    // HOTS MCQ & Essays
+    function renderHots() {
+      document.getElementById('hotsMcqContainer').innerHTML = HOTS_MCQ.map((item, idx) => `
+        <div id="hmcq-card-${item.id}" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="text-sm font-bold text-slate-900">${idx + 1}. ${item.q}</div>
+          <div class="space-y-1.5">
+            ${item.opts.map((opt, oi) => `
+              <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 cursor-pointer text-xs sm:text-sm">
+                <input type="radio" name="hmcq-${item.id}" value="${oi}" ${state.hotsMcqAnswers[item.id] === oi ? 'checked' : ''} onchange="state.hotsMcqAnswers['${item.id}'] = ${oi}; persistState();" class="accent-indigo-600" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('hotsEssayContainer').innerHTML = HOTS_ESSAYS.map((e, i) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-extrabold text-ocean-800">${e.type}</div>
+          <p class="text-sm font-semibold text-slate-800 leading-relaxed">${i + 1}. ${e.prompt}</p>
+          <textarea id="essay-${e.id}" rows="3" oninput="saveEssays(false)" placeholder="Tuliskan analisis dan argumenmu di sini..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-ocean-500 focus:outline-none">${state.hotsEssays[e.id] || ''}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function gradeHotsMcq() {
+      let ok = 0;
+      HOTS_MCQ.forEach(item => {
+        const card = document.getElementById('hmcq-card-' + item.id);
+        if (state.hotsMcqAnswers[item.id] === item.ans) {
+          ok++;
+          card.className = 'p-4 rounded-2xl bg-emerald-50 border border-emerald-300 space-y-2.5';
+        } else {
+          card.className = 'p-4 rounded-2xl bg-rose-50 border border-rose-300 space-y-2.5';
+        }
+      });
+      const pct = Math.round((ok / HOTS_MCQ.length) * 100);
+      state.hotsMcqScore = pct;
+      persistState();
+      const res = document.getElementById('hotsMcqResult');
+      res.classList.remove('hidden');
+      res.textContent = `Skor Pilihan Ganda HOTS: ${pct}% (${ok} dari ${HOTS_MCQ.length} benar). Kunci dan pembahasan lengkap terkunci di Portal Guru 🔒.`;
+    }
+
+    function saveEssays(showMsg) {
+      HOTS_ESSAYS.forEach(e => {
+        const el = document.getElementById('essay-' + e.id);
+        if (el) state.hotsEssays[e.id] = el.value;
+      });
+      persistState();
+      if (showMsg) {
+        document.getElementById('essaySaveStatus').textContent = '✅ Jawaban uraian berpikir kritis berhasil disimpan!';
+      }
+    }
+
+    // =========================================================================
+    // EVALUASI & REFLEKSI
+    // =========================================================================
+    function renderEvaluation() {
+      const hasAkm = state.akmScore !== null;
+      const hasHots = state.hotsMcqScore !== null;
+      let finalScore = 0;
+      let pctCorrect = 0;
+
+      if (hasAkm && hasHots) {
+        finalScore = Math.round((state.akmScore * 0.7) + (state.hotsMcqScore * 0.3));
+        pctCorrect = Math.round(((state.akmCorrectCount + (state.hotsMcqScore / 20)) / 20) * 100);
+      } else if (hasAkm) {
+        finalScore = state.akmScore;
+        pctCorrect = Math.round((state.akmCorrectCount / 15) * 100);
+      } else if (hasHots) {
+        finalScore = state.hotsMcqScore;
+        pctCorrect = state.hotsMcqScore;
+      }
+
+      document.getElementById('evalFinalGrade').textContent = (hasAkm || hasHots) ? finalScore : '—';
+      document.getElementById('evalPercent').textContent = `Persentase jawaban benar: ${pctCorrect}%`;
+
+      const tpNames = {
+        'TP 1.1': 'TP 1.1 — Letak Astronomis, Iklim & Zona Waktu',
+        'TP 1.2': 'TP 1.2 — Letak Geografis & Posisi Silang',
+        'TP 1.3': 'TP 1.3 — Letak Geologis, Lempeng & Dampaknya',
+        'TP 2.1': 'TP 2.1 — Batas Wilayah Darat & Laut RI',
+        'TP 2.2': 'TP 2.2 — Luas Wilayah, Deklarasi Djuanda & ZEE'
+      };
+
+      const mastered = [];
+      const needReview = [];
+      const barsEl = document.getElementById('evalTpBars');
+
+      if (state.akmTpStats) {
+        barsEl.innerHTML = Object.entries(state.akmTpStats).map(([tp, st]) => {
+          const p = Math.round((st.earned / st.max) * 100);
+          if (p >= 75) mastered.push(tpNames[tp]);
+          else needReview.push(tpNames[tp]);
+          const barColor = p >= 75 ? 'bg-emerald-500' : p >= 50 ? 'bg-amber-500' : 'bg-rose-500';
+          return `
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-700">${tpNames[tp]}</span>
+                <span class="text-slate-900">${p}% (${st.ok}/${st.total} soal)</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width:${p}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        barsEl.innerHTML = '<div class="text-xs text-slate-400 italic">Kerjakan Simulasi Sumatif AKM (15 Soal) untuk menampilkan grafik penguasaan tiap TP.</div>';
+      }
+
+      document.getElementById('evalMastered').innerHTML = mastered.length
+        ? mastered.map(m => `<li>✅ ${m}</li>`).join('')
+        : '<li>Belum ada TP mencapai ≥75%. Ayo berlatih dengan simulator & game!</li>';
+
+      document.getElementById('evalNeedReview').innerHTML = needReview.length
+        ? needReview.map(r => `<li>📌 ${r}</li>`).join('')
+        : (state.akmTpStats ? '<li>🎉 Luar biasa! Seluruh 5 TP sudah dikuasai dengan sangat baik.</li>' : '<li>Kerjakan asesmen terlebih dahulu.</li>');
+
+      const fb = document.getElementById('evalFeedbackText');
+      const rec = document.getElementById('evalRecommendation');
+
+      if (!hasAkm && !hasHots) {
+        fb.textContent = 'Kamu belum menyelesaikan asesmen. Eksplorasi 3 modul materi beserta simulator zona waktu dan radar maritim sebelum memulai Simulasi AKM.';
+        rec.innerHTML = '<button onclick="navigate(\'asesmen\')" class="underline font-bold text-amber-900">Buka Simulasi AKM (15 Soal) →</button>';
+      } else if (finalScore >= 85) {
+        fb.textContent = 'Sangat memuaskan! Kamu menguasai konsep letak astronomis, geografis, geologis, perhitungan waktu/mil laut, hingga hukum laut UNCLOS 1982 dengan sangat tajam.';
+        rec.textContent = 'Sempurnakan argumen kritis pada bagian Uraian HOTS dan lengkapi refleksi dirimu.';
+      } else if (finalScore >= 70) {
+        fb.textContent = 'Baik! Sebagian besar kompetensi sudah dikuasai, namun perhatikan lagi ketelitian hitungan (selisih bujur, konversi mil laut) serta analisis zona ZEE.';
+        rec.innerHTML = 'Latih kembali di <strong>Lab Numerasi Geografi</strong> dan <strong>Radar Maritim UNCLOS 1982</strong>.';
+      } else {
+        fb.textContent = 'Tetap semangat! Perkuat pemahaman dasar di Modul 1–3 terlebih dahulu agar lebih percaya diri dalam perhitungan dan analisis wacana.';
+        rec.innerHTML = 'Mulai dari <strong>Simulator Zona Waktu</strong>, <strong>Peta Strategis Nusantara</strong>, lalu coba ulang <strong>Game Navigator Nusantara</strong>.';
+      }
+
+      document.getElementById('ref1').value = state.reflection.r1 || '';
+      document.getElementById('ref2').value = state.reflection.r2 || '';
+      document.getElementById('ref3').value = state.reflection.r3 || '';
+      highlightConfidence(state.reflection.confidence || 0);
+    }
+
+    function setConfidence(val) {
+      state.reflection.confidence = val;
+      highlightConfidence(val);
+    }
+
+    function highlightConfidence(val) {
+      document.querySelectorAll('.conf-btn').forEach(btn => {
+        const c = parseInt(btn.dataset.c, 10);
+        btn.className = (c === val)
+          ? 'conf-btn flex-1 py-2 rounded-xl border-2 border-ocean-600 bg-ocean-50 text-ocean-900 text-xs font-extrabold'
+          : 'conf-btn flex-1 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold hover:bg-ocean-50';
+      });
+    }
+
+    function saveReflection() {
+      state.reflection.r1 = document.getElementById('ref1').value;
+      state.reflection.r2 = document.getElementById('ref2').value;
+      state.reflection.r3 = document.getElementById('ref3').value;
+      persistState();
+      document.getElementById('refSavedMsg').textContent = '✅ Refleksi tersimpan!';
+    }
+
+    // =========================================================================
+    // PORTAL GURU TERKUNCI SANDI
+    // =========================================================================
+    function togglePassVisibility() {
+      const inp = document.getElementById('teacherPasswordInput');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function unlockTeacherPortal(e) {
+      e.preventDefault();
+      const inp = document.getElementById('teacherPasswordInput');
+      const err = document.getElementById('teacherAuthError');
+      if (verifyTeacherKey(inp.value)) {
+        state.teacherUnlocked = true;
+        inp.value = '';
+        err.classList.add('hidden');
+        renderTeacherViewState();
+        switchTeacherTab('kisikisi');
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function lockTeacherPortal() {
+      state.teacherUnlocked = false;
+      document.getElementById('teacherDynamicContent').innerHTML = '';
+      renderTeacherViewState();
+    }
+
+    function renderTeacherViewState() {
+      const gate = document.getElementById('teacherGate');
+      const panel = document.getElementById('teacherPanel');
+      const badge = document.getElementById('teacherLockBadge');
+
+      if (state.teacherUnlocked) {
+        gate.classList.add('hidden');
+        panel.classList.remove('hidden');
+        badge.textContent = 'Terbuka';
+        badge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900';
+      } else {
+        gate.classList.remove('hidden');
+        panel.classList.add('hidden');
+        badge.textContent = 'Terkunci';
+        badge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900';
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      if (!state.teacherUnlocked) return;
+      const map = { kisikisi: 'tTabKisikisi', kartu: 'tTabKartu', rubrik: 'tTabRubrik', pengaturan: 'tTabPengaturan' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        el.className = k === tab
+          ? 't-tab px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white'
+          : 't-tab px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200';
+      });
+
+      const container = document.getElementById('teacherDynamicContent');
+
+      if (tab === 'kisikisi') {
+        container.innerHTML = `
+          <div class="space-y-5">
+            <!-- Rekapitulasi Sebaran Soal Resmi -->
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-1.5">
+                <div class="font-extrabold text-ocean-900 uppercase">Sebaran Level Kognitif</div>
+                <div class="flex justify-between"><span>L1 (C2 – Memahami): 1,2,6,7,11</span><strong>5 soal (30)</strong></div>
+                <div class="flex justify-between"><span>L2 (C3 – Menerapkan): 3,4,8,12,13</span><strong>5 soal (35)</strong></div>
+                <div class="flex justify-between"><span>L3 (C4 – Menganalisis): 5,9,10,14,15</span><strong>5 soal (35)</strong></div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-1.5">
+                <div class="font-extrabold text-ocean-900 uppercase">Pengalaman Belajar</div>
+                <div class="flex justify-between"><span>Memahami (No. 1,2,6,7,11)</span><strong>5 soal (30)</strong></div>
+                <div class="flex justify-between"><span>Mengaplikasi (10 soal lainnya)</span><strong>10 soal (70)</strong></div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 text-xs space-y-1.5">
+                <div class="font-extrabold text-ocean-900 uppercase">Dimensi Holistik</div>
+                <div class="flex justify-between"><span>Pengetahuan (1,2,5,6,7,9,10,11,15)</span><strong>9 soal (58)</strong></div>
+                <div class="flex justify-between"><span>Keterampilan Proses (3,4,8,12,13,14)</span><strong>6 soal (42)</strong></div>
+              </div>
+            </div>
+
+            <!-- Tabel Kisi-Kisi 15 Soal -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">Kisi-Kisi & Kunci Jawaban Resmi (15 Butir Isian Singkat)</h3>
+                <p class="text-xs text-slate-500">Geografi Kelas XI / Fase F • SMA Negeri 9 Buru • TP 2026/2027</p>
+              </div>
+              <div class="overflow-x-auto custom-scroll">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                      <th class="p-3 font-extrabold">No</th>
+                      <th class="p-3 font-extrabold">TP & Materi</th>
+                      <th class="p-3 font-extrabold">Level / Pengalaman</th>
+                      <th class="p-3 font-extrabold">Indikator Soal</th>
+                      <th class="p-3 font-extrabold">Kunci Jawaban</th>
+                      <th class="p-3 font-extrabold text-center">Skor</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${AKM_QUESTIONS.map(q => `
+                      <tr class="hover:bg-slate-50 align-top">
+                        <td class="p-3 font-extrabold text-slate-900">${q.no}</td>
+                        <td class="p-3"><div class="font-bold text-ocean-800">${q.tp}</div><div class="text-slate-600">${q.materi}</div></td>
+                        <td class="p-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full font-bold ${q.level.startsWith('L1') ? 'bg-sky-100 text-sky-800' : q.level.startsWith('L2') ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-800'}">${q.level}</span><div class="text-[10px] text-slate-500 mt-1">${q.expLearn} • ${q.dimensi}</div></td>
+                        <td class="p-3 text-slate-600 max-w-xs">${q.indikator}</td>
+                        <td class="p-3 font-extrabold text-emerald-700">${q.key}</td>
+                        <td class="p-3 text-center font-extrabold text-slate-900">${q.score}</td>
+                      </tr>
+                    `).join('')}
+                    <tr class="bg-slate-900 text-white font-extrabold">
+                      <td colspan="5" class="p-3 text-right">JUMLAH SKOR MAKSIMAL</td>
+                      <td class="p-3 text-center">100</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'kartu') {
+        container.innerHTML = `
+          <div class="space-y-4">
+            ${AKM_QUESTIONS.map(q => {
+              const stim = AKM_TEXTS.find(t => t.id === q.teks)?.title || '';
+              return `
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-2.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+                    <span class="font-extrabold text-sm text-ocean-800">KARTU SOAL NOMOR ${q.no} • Geografi Kelas XI / Fase F</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">${q.level} | Skor: ${q.score}</span>
+                  </div>
+                  <div class="grid sm:grid-cols-2 gap-2 text-xs">
+                    <div><span class="font-bold text-slate-500">Kode TP:</span> ${q.tp} (${q.tpDesc})</div>
+                    <div><span class="font-bold text-slate-500">Materi:</span> ${q.materi}</div>
+                    <div><span class="font-bold text-slate-500">Dimensi Holistik:</span> ${q.dimensi}</div>
+                    <div><span class="font-bold text-slate-500">Stimulus:</span> ${stim}</div>
+                  </div>
+                  <div class="text-xs text-slate-700"><span class="font-bold text-slate-500">Indikator Soal:</span> ${q.indikator}</div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800">
+                    <strong>Butir Soal:</strong> ${q.text}
+                  </div>
+                  <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                    <strong>Kunci Jawaban Resmi:</strong> ${q.key}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (tab === 'rubrik') {
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-3">
+              <h3 class="text-lg font-extrabold text-slate-900">Kunci & Pembahasan Pilihan Ganda HOTS</h3>
+              ${HOTS_MCQ.map((m, i) => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                  <div class="font-bold text-slate-900">${i + 1}. ${m.q}</div>
+                  <div class="font-extrabold text-emerald-700">Kunci: ${String.fromCharCode(65 + m.ans)}. ${m.opts[m.ans]}</div>
+                  <div class="text-slate-600"><strong>Pembahasan:</strong> ${m.rationale}</div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <h3 class="text-lg font-extrabold text-slate-900">Pedoman Jawaban & Rubrik Penilaian Uraian Terbuka (HOTS)</h3>
+              ${HOTS_ESSAYS.map((e, i) => `
+                <div class="p-4 rounded-2xl bg-amber-50/40 border border-amber-200 text-xs space-y-2">
+                  <div class="font-extrabold text-amber-900">${i + 1}. ${e.type}</div>
+                  <div class="text-slate-700"><strong>Pertanyaan:</strong> ${e.prompt}</div>
+                  <div class="p-3 rounded-xl bg-white border border-emerald-200 text-emerald-900"><strong>Pedoman Jawaban Ideal:</strong> ${e.modelAnswer}</div>
+                  <div class="p-3 rounded-xl bg-slate-900 text-slate-100"><strong>Rubrik Skor (1–4):</strong> ${e.rubric}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'pengaturan') {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm max-w-lg space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900">Ganti Sandi Portal Guru</h3>
+              <p class="text-xs text-slate-500 mt-1">Anda dapat mengganti sandi khusus pada browser/perangkat ini (minimal 4 karakter; huruf besar/kecil dianggap sama).</p>
+            </div>
+            <div class="space-y-3">
+              <input id="newTeacherPass" type="text" placeholder="Ketik sandi baru (min. 4 karakter)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+              <div class="flex gap-2">
+                <button onclick="updateCustomPassword()" class="px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-bold hover:bg-amber-700">Simpan Sandi Baru</button>
+                <button onclick="resetDefaultPassword()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-50">Kembalikan Sandi Awal</button>
+              </div>
+              <div id="passChangeMsg" class="text-xs font-semibold"></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function updateCustomPassword() {
+      const val = (document.getElementById('newTeacherPass').value || '').trim();
+      const msg = document.getElementById('passChangeMsg');
+      if (val.length < 4) {
+        msg.className = 'text-xs font-semibold text-rose-600';
+        msg.textContent = 'Sandi minimal harus 4 karakter.';
+        return;
+      }
+      localStorage.setItem('geoXI9buru_custom_key', JSON.stringify(encodeKey(val)));
+      msg.className = 'text-xs font-semibold text-emerald-700';
+      msg.textContent = '✅ Sandi berhasil diperbarui! Simpan sandi baru Anda dengan aman.';
+    }
+
+    function resetDefaultPassword() {
+      localStorage.removeItem('geoXI9buru_custom_key');
+      const msg = document.getElementById('passChangeMsg');
+      msg.className = 'text-xs font-semibold text-emerald-700';
+      msg.textContent = '✅ Sandi dikembalikan ke sandi awal default.';
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    function initApp() {
+      loadState();
+      updateTimeSim(7);
+      calcLonDiff();
+      updateMaritimeRadar(150);
+      renderGlossary('');
+      updateMapPins();
+      initMatching();
+      renderAkmForm();
+      renderHots();
+
+      document.getElementById('studentName').value = state.student.name || '';
+      document.getElementById('studentClass').value = state.student.cls || '';
+      document.getElementById('studentAbsen').value = state.student.absen || '';
+
+      updateGlobalProgress();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
